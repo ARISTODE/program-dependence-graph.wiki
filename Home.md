@@ -1,19 +1,19 @@
 
-# PDG Edge Classification (Version 1. 0.0) (3/26/2021)
+# PDG Edge Classification (Version 1.0.1) (3/30/2021)
 
 ## Edges Types
 
-The followings are the edges types defined in our current PDG implementation.
+The following are the edge types defined in our current PDG implementation.
 
 ```c
 enum class EdgeType
 {
-	IND_CALL,
 	CONTROLDEP_CALLINV,
 	CONTROLDEP_CALLRET,
 	CONTROLDEP_ENTRY,
 	CONTROLDEP_BR,
 	CONTROLDEP_IND_BR,
+	CONTROLDEP_SWITCH,
 	DATA_DEF_USE,
 	DATA_RAW,
 	DATA_READ,
@@ -30,20 +30,26 @@ enum class EdgeType
 };
 ```
 
+
+
 > add annotation edges
 
 ## Node Types
 
 ```c
-INST,
-FORMAL_IN,
-FORMAL_OUT,
-ACTUAL_IN,
-ACTUAL_OUT,
-INST_RET,
-FUNC_ENTRY,
-GLOBAL_VAR,
-INST_CALL
+Inst_FunCall,
+Inst_Ret,
+Inst_Other,
+FunctionEntry,
+RetVal,
+Var_Global,
+Var_Stack,
+Var_Heap,
+Annotation,
+FormalIn,
+FormalOut,
+ActualIn,
+ActualOut,
 ```
 
 ## Example Program
@@ -78,7 +84,7 @@ int encrypt (char *plaintext, int sz) {
  }
 
  int main (){
-		 int age = 10;
+     int age = 10;
      char __attribute__((annotate("sensitive"))) username[20], text[1024];
      printf("Enter username: ");
      scanf("%19s",username);
@@ -107,6 +113,7 @@ CONTROLDEP edges are consists of five subtypes:
 3. CONTROLDEP_IND_BR
 4. CONTROLDEP_CALLINV
 5. CONTROLDEP_CALLRET
+6. CONTROLDEP_SWITCH
 
 **Line**: Black solid line with label {CONTROLDEP_[TYPE]}.
 
@@ -125,9 +132,9 @@ Connects the function entry node with all the instructions in the function body.
 
 **Edge type**: CONTROLDEP_ENTRY
 
-**From node**: ENTRY, **IR Instruction:** N/A,  **IR line number**: N/A, **Source line number**: N/A
+**From node**: ENTRY, **IR Instruction:** N/A,  **IR line number**: N/A, **Source line number**: N/A
 
-**To node**: INST, **IR Instruction**: ret i32 %12, !dbg !92,  **IR line number**: 140, **Source line number**: 26
+**To node**: INST, **IR Instruction**: ret i32 %12, !dbg !92,  **IR line number**: 140, **Source line number**: 26
 
 **Example**
 
@@ -143,9 +150,9 @@ Connects the control dependence block's terminator to the instructions in the co
 
 **Edge type**: CONTROLDEP_BR
 
-**From node**: INST, **IR Instruction:** br i1 %cmp, label %for.body, label %for.end, !dbg !78,  **IR line number**: 108, **Source line number**: 24
+**From node**: INST, **IR Instruction:** br i1 %cmp, label %for.body, label %for.end, !dbg !78,  **IR line number**: 108, **Source line number**: 24
 
-**To node**: INST, **IR Instruction**: %6 = load i8*, i8** @key, align 8, !dbg !81,  **IR line number**: 117, **Source line number**: 25
+**To node**: INST, **IR Instruction**: %6 = load i8*, i8** @key, align 8, !dbg !81,  **IR line number**: 117, **Source line number**: 25
 
 **Example**
 
@@ -153,7 +160,22 @@ Connects the control dependence block's terminator to the instructions in the co
 
 ### Case 3: CONTROLDEP_IND_BR
 
-Need an example from Rob.
+** Example ** 
+
+```c
+int main()
+{
+	int x = 1;
+	void *jumpTbl[2] =
+    { &&RETURN1, &&RETURN2 };
+
+	goto *jumpTbl[x];
+RETURN1:
+	return 1;
+RETURN2:
+	return 2;
+}
+```
 
 ### Case 4: **CONTROLDEP_CALLINV**
 
@@ -165,9 +187,9 @@ CONTROLDEP_CALLINV edge connects a call site with the function entry point of ca
 
 **Edge type**: CONTROLDEP_CALLINV
 
-**From node**: CALL, **IR Instruction:** %call12 = call i32 @encrypt(i8* %arraydecay8, i32 %conv11), !dbg !124,  **IR line number**: 177, **Source line number**: 39
+**From node**: CALL, **IR Instruction:** %call12 = call i32 @encrypt(i8* %arraydecay8, i32 %conv11), !dbg !124,  **IR line number**: 177, **Source line number**: 39
 
-**To node**: FUNC_ENTRY, **IR Instruction**:  N/A,  **IR line number**: N/A, **Source line number**: N/A
+**To node**: FUNC_ENTRY, **IR Instruction**:  N/A,  **IR line number**: N/A, **Source line number**: N/A
 
 **Example**
 
@@ -185,11 +207,25 @@ The return instruction in the **initkey** function is connected with the call si
 
 **Edge type**: CONTROLDEP_CALLRET
 
-**From node**: INST, **IR Instruction:** ret i32 %12, !dbg !92,  **IR line number**: 140, **Source line number**: 26
+**From node**: INST, **IR Instruction:** ret i32 %12, !dbg !92,  **IR line number**: 140, **Source line number**: 26
 
-**To node**: CALL, **IR Instruction**: %call12 = call i32 @encrypt(i8* %arraydecay8, i32 %conv11), !dbg !124,  **IR line number**: 177, **Source line number**: 39
+**To node**: CALL, **IR Instruction**: %call12 = call i32 @encrypt(i8* %arraydecay8, i32 %conv11), !dbg !124,  **IR line number**: 177, **Source line number**: 39
 
 ![control_call_ret](https://user-images.githubusercontent.com/12365416/112783009-51281f00-901c-11eb-803f-e2938180019b.png)
+
+### Case 6: CONTROLDEP_SWITCH
+
+** Example ** 
+
+```c
+int main()
+{
+	int x;
+        ...
+	switch(x)
+        ...
+}
+```
 
 ### DATA_RET
 
@@ -203,9 +239,9 @@ DATA_RET edge connects the return value to the call instruction in the caller fu
 
 **Edge type**: D_RET
 
-**From node**: INST, **IR Instruction:** %12 = load i32, i32* %sz.addr, align 4 ****,  **IR line number**: 139, **Source line number**: 26
+**From node**: INST, **IR Instruction:** %12 = load i32, i32* %sz.addr, align 4 ****,  **IR line number**: 139, **Source line number**: 26
 
-**To node**: CALL, **IR Instruction**: %call14 = call i32 @encrypt(i8* %arraydecay10, i32 %conv13),  **IR line number**: 177, **Source line number**: 39
+**To node**: CALL, **IR Instruction**: %call14 = call i32 @encrypt(i8* %arraydecay10, i32 %conv13),  **IR line number**: 177, **Source line number**: 39
 
 Example
 
@@ -223,9 +259,9 @@ DATA_DEF_USE edge connects two nodes with def and use. It is directly computed f
 
 **Edge type**: D_DEF_USE
 
-**From node**: INST, **IR Instruction:** %0 = load i32, i32* @i, align 4, !dbg !130,  **IR line number**: 184, **Source line number**: 41
+**From node**: INST, **IR Instruction:** %0 = load i32, i32* @i, align 4, !dbg !130,  **IR line number**: 184, **Source line number**: 41
 
-**To node**: INST, **IR Instruction**: %conv16 = zext i32 %0 to i64, !dbg !130,  **IR line number**: 185, **Source line number**: 41
+**To node**: INST, **IR Instruction**: %conv16 = zext i32 %0 to i64, !dbg !130,  **IR line number**: 185, **Source line number**: 41
 
 **Example**
 
@@ -244,9 +280,9 @@ DATA_RAW connects two nodes with read-after-write dependence. This is flow-sensi
 
 **Edge type**: D_RAW
 
-**From node**: INST, **IR Instruction:** store i32 %sz, i32* %sz.addr, align 4,  **IR line number**: 95, **Source line number**: 23
+**From node**: INST, **IR Instruction:** store i32 %sz, i32* %sz.addr, align 4,  **IR line number**: 95, **Source line number**: 23
 
-**To node**: INST, **IR Instruction**: %0 = load i32, i32* %sz.addr, align 4, !dbg !68,  **IR line number**: 97, **Source line number**: 23
+**To node**: INST, **IR Instruction**: %0 = load i32, i32* %sz.addr, align 4, !dbg !68,  **IR line number**: 97, **Source line number**: 23
 
 **Example**
 
@@ -267,9 +303,9 @@ DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if t
 
 **Edge type**: D_ALIAS
 
-**From node**: INST, **IR Instruction:** %0 = load i8*, i8** %str.addr, align 8, !dbg !30,  **IR line number**: 33, **Source line number**: 10
+**From node**: INST, **IR Instruction:** %0 = load i8*, i8** %str.addr, align 8, !dbg !30,  **IR line number**: 33, **Source line number**: 10
 
-**To node**: INST, **IR Instruction**: %1 = load i8*, i8** %p, align 8, !dbg !31 ,  **IR line number**: 35, **Source line number**: 10
+**To node**: INST, **IR Instruction**: %1 = load i8*, i8** %p, align 8, !dbg !31 ,  **IR line number**: 35, **Source line number**: 10
 
 **Example**
 
@@ -370,9 +406,9 @@ The annotation node for local variable is stored in the function body.
 
 **Edge type**: ANNO_VAR
 
-**From node**: INST, **IR Instruction:** %text2 = bitcast [1024 x i8]* %text to i8*, !dbg !103,  **IR line number**: 158, **Source line number**: 31
+**From node**: INST, **IR Instruction:** %text2 = bitcast [1024 x i8]* %text to i8*, !dbg !103,  **IR line number**: 158, **Source line number**: 31
 
-**To node**: INST_ANNO_LOCAL, **IR Instruction**: call void @llvm.var.annotation(i8* %text2, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str. 3, i32 0, i32 0), i32 31), !dbg !103,  **IR line number**: 159, **Source line number**: 31
+**To node**: INST_ANNO_LOCAL, **IR Instruction**: call void @llvm.var.annotation(i8* %text2, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str. 3, i32 0, i32 0), i32 31), !dbg !103,  **IR line number**: 159, **Source line number**: 31
 
 **Example**:
 
@@ -388,9 +424,9 @@ The annotation node for global variable is stored in the global scope.
 
 **Edge type**: ANNO_VAR
 
-**From node**: GLOBAL_VAL_GLOBAL/GLOBAL_VAR_LOCAL, **IR Instruction:** @key = common global i8* null, align 8, !dbg !0,  **IR line number**: 8, **Source line number**: 5
+**From node**: GLOBAL_VAL_GLOBAL/GLOBAL_VAR_LOCAL, **IR Instruction:** @key = common global i8* null, align 8, !dbg !0,  **IR line number**: 8, **Source line number**: 5
 
-**To node**: INST_ANNO_GLOBAL, **IR Instruction**: @llvm.global.annotations = appending global [1 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str. 3, i32 0, i32 0), i32 5 }], section "llvm.metadata",  **IR line number**: 20, **Source line number**: 5
+**To node**: INST_ANNO_GLOBAL, **IR Instruction**: @llvm.global.annotations = appending global [1 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str. 3, i32 0, i32 0), i32 5 }], section "llvm.metadata",  **IR line number**: 20, **Source line number**: 5
 
 **Example**:
 
