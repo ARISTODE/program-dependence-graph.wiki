@@ -1,6 +1,8 @@
 
 # PDG Specification (Version 1.0.1) (3/30/2021)
-
+| Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021 |
+| Define all nodes                                                                                  | 4/1/2021 |   
+| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021 |  
 
 ## Node Types
 
@@ -13,10 +15,12 @@ Inst_Switch, // New proposed by Rob
 Inst_Other,
 FunctionEntry,
 RetVal,
-Var_Global, // Need to distinguish global vs function static variables
-Var_Stack,
-Var_Heap, 
-Annotation,
+Var_StaticGlobal,  // Need to distinguish global vs function static variables
+Var_StaticFunction,
+Var_Stack, // New proposed by Rob
+Var_Heap, // New proposed by Rob
+Annotation_Local,
+Annotation_Global,
 FormalIn,
 FormalOut,
 ActualIn,
