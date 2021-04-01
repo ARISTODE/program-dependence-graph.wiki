@@ -8,8 +8,8 @@
 Inst_FunCall,
 Inst_Ret,
 Inst_Br,
-Inst_IndBr,
-Inst_Switch,
+Inst_IndBr, // New proposed by Rob
+Inst_Switch, // New proposed by Rob
 Inst_Other,
 FunctionEntry,
 RetVal,
