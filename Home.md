@@ -12,7 +12,7 @@ enum class EdgeType
 	CONTROLDEP_CALLRET,
 	CONTROLDEP_ENTRY,
 	CONTROLDEP_BR,
-	CONTROLDEP_IND_BR,
+	CONTROLDEP_INDBR,
 	CONTROLDEP_SWITCH,
 	DATA_DEF_USE,
 	DATA_RAW,
@@ -39,6 +39,9 @@ enum class EdgeType
 ```c
 Inst_FunCall,
 Inst_Ret,
+Inst_Br,
+Inst_IndBr,
+Inst_Switch,
 Inst_Other,
 FunctionEntry,
 RetVal,
@@ -128,9 +131,21 @@ CONTROLDEP edges are consists of five subtypes:
 
 Connects the function entry node with all the instructions in the function body.
 
+
+
+
 ---
 
 **Edge type**: CONTROLDEP_ENTRY
+
+**From node**: FunctionEntry, **IR Instruction:** <Function Declaration>,  **IR line number**: <Function Label LN>, **Source line number**: <Function Definition LN>
+
+**To node**: INST_<Kind>, **IR Instruction**: <Instruction>,  **IR line number**: <Instruction LN>, **Source line number**: <Statement LN>
+
+---
+## Example
+
+**Fill in line numbers for Function Entry **
 
 **From node**: ENTRY, **IR Instruction:** N/A,  **IR line number**: N/A, **Source line number**: N/A
 
@@ -150,6 +165,11 @@ Connects the control dependence block's terminator to the instructions in the co
 
 **Edge type**: CONTROLDEP_BR
 
+**From node**: Inst_Br, **IR Instruction:** <Branch Instruction>,  **IR line number**: <Branch Instruction LN>, **Source line number**: <Statement LN>
+
+**To node**: INST_<Kind>, **IR Instruction**: <Instruction>,  **IR line number**: <Instruction LN>, **Source line number**: <Statement LN>
+
+---
 **From node**: INST, **IR Instruction:** br i1 %cmp, label %for.body, label %for.end, !dbg !78,  **IR line number**: 108, **Source line number**: 24
 
 **To node**: INST, **IR Instruction**: %6 = load i8*, i8** @key, align 8, !dbg !81,  **IR line number**: 117, **Source line number**: 25
@@ -177,6 +197,14 @@ RETURN2:
 }
 ```
 
+---
+
+**Edge type**: CONTROLDEP_INDBR
+
+**From node**: Inst_IndBr, **IR Instruction:** <Indirect Branch Instruction>,  **IR line number**: <Indirect  Branch Instruction LN>, **Source line number**: <Statement LN>
+
+**To node**: INST_<Kind>, **IR Instruction**: <Instruction>,  **IR line number**: <Instruction LN>, **Source line number**: <Statement LN>
+
 ### Case 4: **CONTROLDEP_CALLINV**
 
 **Description**:
@@ -185,7 +213,13 @@ CONTROLDEP_CALLINV edge connects a call site with the function entry point of ca
 
 ---
 
-**Edge type**: CONTROLDEP_CALLINV
+**Edge type**: CONTROLDEP_CALLINV 
+
+**From node**: Inst_FunCall, **IR Instruction:** <Call Instruction>,  **IR line number**: <Call Instruction LN>, **Source line number**: <Statement LN>
+
+**From node**: FunctionEntry, **IR Instruction:** <Function Declaration>,  **IR line number**: <Function Label LN>, **Source line number**: <Function Definition LN>
+
+---
 
 **From node**: CALL, **IR Instruction:** %call12 = call i32 @encrypt(i8* %arraydecay8, i32 %conv11), !dbg !124,  **IR line number**: 177, **Source line number**: 39
 
