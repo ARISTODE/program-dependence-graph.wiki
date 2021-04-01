@@ -1,9 +1,7 @@
 
 # PDG Specification (Version 1.0.1) (3/30/2021)
 
-## Edges Types
 
-The following are the edge types defined in our current PDG implementation.
 ## Node Types
 
 ```c
@@ -25,7 +23,9 @@ ActualIn,
 ActualOut,
 ```
 
+## Edges Types
 
+The following are the edge types defined in our current PDG implementation.
 ```c
 enum class EdgeType
 {
