@@ -13,15 +13,17 @@ Inst_Switch, // New proposed by Rob
 Inst_Other,
 FunctionEntry,
 RetVal,
-Var_Global,
+Var_Global, // Need to distinguish global vs function static variables
 Var_Stack,
-Var_Heap,
+Var_Heap, 
 Annotation,
 FormalIn,
 FormalOut,
 ActualIn,
 ActualOut,
 ```
+
+Define sets of nodes that are disjoint and ones whos union will create the universe
 
 ## Edges Types
 
@@ -480,6 +482,7 @@ The annotation node for global variable is stored in the global scope.
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
+| Define all nodes                                                                                  | 4/1/2021 |   
 | Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                           | Unresolved |   |
 | PDG capture C at the moment. Need more changes on handling C++ in future.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
 | In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
