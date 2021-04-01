@@ -1,5 +1,5 @@
 
-# PDG Edge Classification (Version 1.0.1) (3/30/2021)
+# PDG Specification (Version 1.0.1) (3/30/2021)
 
 ## Edges Types
 
