@@ -4,6 +4,27 @@
 ## Edges Types
 
 The following are the edge types defined in our current PDG implementation.
+## Node Types
+
+```c
+Inst_FunCall,
+Inst_Ret,
+Inst_Br,
+Inst_IndBr,
+Inst_Switch,
+Inst_Other,
+FunctionEntry,
+RetVal,
+Var_Global,
+Var_Stack,
+Var_Heap,
+Annotation,
+FormalIn,
+FormalOut,
+ActualIn,
+ActualOut,
+```
+
 
 ```c
 enum class EdgeType
@@ -34,26 +55,7 @@ enum class EdgeType
 
 > add annotation edges
 
-## Node Types
 
-```c
-Inst_FunCall,
-Inst_Ret,
-Inst_Br,
-Inst_IndBr,
-Inst_Switch,
-Inst_Other,
-FunctionEntry,
-RetVal,
-Var_Global,
-Var_Stack,
-Var_Heap,
-Annotation,
-FormalIn,
-FormalOut,
-ActualIn,
-ActualOut,
-```
 
 ## Example Program
 
