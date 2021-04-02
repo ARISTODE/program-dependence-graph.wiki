@@ -19,6 +19,7 @@ INST_OTHER,
 
 VAR_STATICGLOBAL  // LLVM denotes global variables as a global with "common" linkage
 VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "internal" linkage
+VAR_STATICMODULE, // LLVM denotes module variables as a global with "internal" linkage
 VAR_STACK, // New proposed by Rob
 VAR_HEAP, // New proposed by Rob
 
@@ -64,6 +65,9 @@ Description: Represents the allocation site for a _global_ variable.
 
 **VAR_STATICFUNCTION**
 Description: Represents the allocation site for a _static function_ variable.
+
+**VAR_STATICMODULE*
+Description: Represents the allocation site for a _static global_ variable.
 
 **VAR_STACK**
 Description: Represents the allocation site for a _stack_ variable.
