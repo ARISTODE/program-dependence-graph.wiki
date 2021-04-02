@@ -40,62 +40,62 @@ Define sets of nodes that are disjoint and ones whos union will create the unive
 ## Node Definitions
 # Instructions
 **INST_FUNCALL**
-Description: Represents an LLVM _call_ instruction
+Description: Represents an LLVM _call_ instruction.
 
 **INST_RET**
-Description:  Represents an LLVM _ret_ instruction
+Description:  Represents an LLVM _ret_ instruction.
 
 **INST_BR**
-Description:  Represents an LLVM _br_ instruction
+Description:  Represents an LLVM _br_ instruction.
 
 **INST_INDBR**
-Description:  Represents an LLVM _indbr_ instruction
+Description:  Represents an LLVM _indbr_ instruction.
 
 **INST_SWITCH**
-Description:  Represents an LLVM _switch_ instruction
+Description:  Represents an LLVM _switch_ instruction.
 
 **INST_OTHER**
-Description:  Represents all other LLVM instructions not specified above
+Description:  Represents all other LLVM instructions not specified above.
 
 # Variables
 **VAR_STATICGLOBAL**
-Description: Represents the allocation site for a _global_ variable
+Description: Represents the allocation site for a _global_ variable.
 
 **VAR_STATICFUNCTION**
-Description: Represents the allocation site  for a _static function_ variable
+Description: Represents the allocation site for a _static function_ variable.
 
 **VAR_STACK**
-Description: Represents the allocation site  for a _stack_ variable
+Description: Represents the allocation site for a _stack_ variable.
 
 **VAR_HEAP**
-Description: Represents the allocation site  for a _heap_ variable
+Description: Represents the allocation site for a _heap_ variable.
 
 # Annotations
 **ANNOTATION_VAR**
-Description:
+Description: Represents the annotation of a variable.
 
 **ANNOTATION_GLOBAL**
-Description:
+Description: Represents the annotation of a function.
 
 # Function Entry and Exit
 **FUNCTIONENTRY**
-Description:
+Description: Defines an entry point to a function where all data and control flow passes through.
 
 **FUNCTIONEXIT**
-Description:
+Description: Defines an exit point to a function where all data and control flow passes through.
 
 # Parameters
 **FORMALIN**
-Description:
+Description: Denotes a formal input parameter.
 
 **FORMALOUT**
-Description:
+Description: Denotes a formal output parameter.
 
 **ACTUALIN**
-Description:
+Description: Denotes an actual parameter.
 
 **ACTUALOUT**
-Description:
+Description: Denotes an actual output parameter.
 
 
 ---
