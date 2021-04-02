@@ -1,30 +1,37 @@
 
 # PDG Specification (Version 1.0.1) (3/30/2021)
-| Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021 |
-| Define all nodes                                                                                  | 4/1/2021 |   
-| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021 |  
+
+## PDG Definition
+
+A PDG is a graphical representation of a program composed of nodes and edges.
+
+
 
 ## Node Types
 
 ```c
-Inst_FunCall,
-Inst_Ret,
-Inst_Br,
-Inst_IndBr, // New proposed by Rob
-Inst_Switch, // New proposed by Rob
-Inst_Other,
-FunctionEntry,
-RetVal,
-Var_StaticGlobal,  // Need to distinguish global vs function static variables
-Var_StaticFunction,
-Var_Stack, // New proposed by Rob
-Var_Heap, // New proposed by Rob
-Annotation_Local,
-Annotation_Global,
-FormalIn,
-FormalOut,
-ActualIn,
-ActualOut,
+INST_FUNCALL,
+INST_RET,
+INST_BR,
+INST_INDBR, // New proposed by Rob
+INST_SWITCH, // New proposed by Rob
+INST_OTHER,
+
+VAR_STATICGLOBAL  // LLVM denotes global variables as a global with "common" linkage
+VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "internal" linkage
+VAR_STACK, // New proposed by Rob
+VAR_HEAP, // New proposed by Rob
+
+ANNOTATION_VAR,   // Variable annotation
+ANNOTATION_GLOBAL, // Function Annoation
+
+FUNCTIONENTRY,
+RETVAL,
+
+FORMALIN,
+FORMALOUT,
+ACTUALIN,
+ACTUALOUT
 ```
 
 Define sets of nodes that are disjoint and ones whos union will create the universe
@@ -486,7 +493,9 @@ The annotation node for global variable is stored in the global scope.
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
-| Define all nodes                                                                                  | 4/1/2021 |   
+| Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021  |
+| Define all nodes                                                                                  | 4/1/2021  |   
+| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  |    
 | Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                           | Unresolved |   |
 | PDG capture C at the moment. Need more changes on handling C++ in future.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
 | In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
