@@ -22,8 +22,8 @@ VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "
 VAR_STACK, // New proposed by Rob
 VAR_HEAP, // New proposed by Rob
 
-ANNOTATION_VAR,   // Variable annotation
-ANNOTATION_GLOBAL, // Function Annoation
+ANNOTATION_VAR,   
+ANNOTATION_GLOBAL, 
 
 FUNCTIONENTRY,
 FUNCTIONEXIT,
