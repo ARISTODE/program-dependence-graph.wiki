@@ -66,7 +66,7 @@ Description: Represents the allocation site for a _global_ variable.
 **VAR_STATICFUNCTION**
 Description: Represents the allocation site for a _static function_ variable.
 
-**VAR_STATICMODULE*
+**VAR_STATICMODULE**
 Description: Represents the allocation site for a _static global_ variable.
 
 **VAR_STACK**
