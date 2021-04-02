@@ -41,6 +41,7 @@ Define sets of nodes that are disjoint and ones whos union will create the unive
 ---
 ## Node Definitions
 # Instructions
+
 **INST_FUNCALL**
 Description: Represents an LLVM _call_ instruction.
 
