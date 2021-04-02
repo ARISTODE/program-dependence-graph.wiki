@@ -26,7 +26,7 @@ ANNOTATION_VAR,   // Variable annotation
 ANNOTATION_GLOBAL, // Function Annoation
 
 FUNCTIONENTRY,
-RETVAL,
+FUNCTIONEXIT,
 
 FORMALIN,
 FORMALOUT,
@@ -35,6 +35,71 @@ ACTUALOUT
 ```
 
 Define sets of nodes that are disjoint and ones whos union will create the universe
+
+---
+## Node Definitions
+# Instructions
+**INST_FUNCALL**
+Description: Represents an LLVM _call_ instruction
+
+**INST_RET**
+Description:  Represents an LLVM _ret_ instruction
+
+**INST_BR**
+Description:  Represents an LLVM _br_ instruction
+
+**INST_INDBR**
+Description:  Represents an LLVM _indbr_ instruction
+
+**INST_SWITCH**
+Description:  Represents an LLVM _switch_ instruction
+
+**INST_OTHER**
+Description:  Represents all other LLVM instructions not specified above
+
+# Variables
+**VAR_STATICGLOBAL**
+Description: Represents the allocation site for a _global_ variable
+
+**VAR_STATICFUNCTION**
+Description: Represents the allocation site  for a _static function_ variable
+
+**VAR_STACK**
+Description: Represents the allocation site  for a _stack_ variable
+
+**VAR_HEAP**
+Description: Represents the allocation site  for a _heap_ variable
+
+# Annotations
+**ANNOTATION_VAR**
+Description:
+
+**ANNOTATION_GLOBAL**
+Description:
+
+# Function Entry and Exit
+**FUNCTIONENTRY**
+Description:
+
+**FUNCTIONEXIT**
+Description:
+
+# Parameters
+**FORMALIN**
+Description:
+
+**FORMALOUT**
+Description:
+
+**ACTUALIN**
+Description:
+
+**ACTUALOUT**
+Description:
+
+
+---
+
 
 ## Edges Types
 
