@@ -23,7 +23,8 @@ VAR_STACK, // New proposed by Rob
 VAR_HEAP, // New proposed by Rob
 
 ANNOTATION_VAR,   
-ANNOTATION_GLOBAL, 
+ANNOTATION_GLOBAL,
+ANNOTATION_OTHER, 
 
 FUNCTIONENTRY,
 FUNCTIONEXIT,
@@ -76,6 +77,9 @@ Description: Represents the annotation of a variable.
 
 **ANNOTATION_GLOBAL**
 Description: Represents the annotation of a function.
+
+**ANNOTATION_OTHER**
+Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
 # Function Entry and Exit
 **FUNCTIONENTRY**
