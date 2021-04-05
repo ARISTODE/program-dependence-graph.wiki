@@ -40,6 +40,9 @@ Define sets of nodes that are disjoint and ones whos union will create the unive
 
 ---
 ## Node Definitions
+***
+* Properties: areAllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FUNCTIONEXIT, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True
+***
 ### Instructions
 
 ***
