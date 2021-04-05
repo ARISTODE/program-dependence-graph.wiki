@@ -567,9 +567,9 @@ The annotation node for global variable is stored in the global scope.
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
-| Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021  |
-| Define all nodes                                                                                  | 4/1/2021  |   
-| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  |    
+| Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021  | | Resolved |
+| Define all nodes                                                                                  | 4/1/2021  | | Resolved |  
+| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  |  | Resolved |   
 | Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                           | Unresolved |   |
 | PDG capture C at the moment. Need more changes on handling C++ in future.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
 | In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
