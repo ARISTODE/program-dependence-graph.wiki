@@ -72,7 +72,7 @@ Description:  Represents all other LLVM instructions not specified above.
 
 ### Variables
 ***
-* Description: Variable nodes denote where memory is created.
+* Description: Variable nodes denote where memory is created. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
 * Properties: 
               
               * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True, 
@@ -95,7 +95,7 @@ Description: Represents the allocation site for a _heap_ variable.
 
 ### Annotations
 ***
-* Description: Annotation nodes denote LLVM annotations.
+* Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes.
 * Properties: 
               
               * areAllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == True, 
