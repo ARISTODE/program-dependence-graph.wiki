@@ -1,5 +1,5 @@
 
-# PDG Specification (Version 1.0.1) (4/1/2021)
+# PDG Specification (Version 1.0.1) (4/5/2021)
 
 ## PDG Definition
 
@@ -40,7 +40,15 @@ Define sets of nodes that are disjoint and ones whos union will create the unive
 
 ---
 ## Node Definitions
-# Instructions
+### Instructions
+
+***
+* Description: Node definitions for llvm instructions. Each type of instruction is disjoint and the union of all the instruction types creates the universe of all instructions.
+* Properties: areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True, 
+              isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True
+***
+
+
 
 **INST_FUNCALL**
 Description: Represents an LLVM _call_ instruction.
@@ -60,7 +68,7 @@ Description:  Represents an LLVM _switch_ instruction.
 **INST_OTHER**
 Description:  Represents all other LLVM instructions not specified above.
 
-# Variables
+### Variables
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
 
@@ -76,7 +84,7 @@ Description: Represents the allocation site for a _stack_ variable.
 **VAR_HEAP**
 Description: Represents the allocation site for a _heap_ variable.
 
-# Annotations
+### Annotations
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
 
@@ -86,14 +94,14 @@ Description: Represents the annotation of a function.
 **ANNOTATION_OTHER**
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
-# Function Entry and Exit
+### Function Entry and Exit
 **FUNCTIONENTRY**
 Description: Defines an entry point to a function where all data and control flow passes through.
 
 **FUNCTIONEXIT**
 Description: Defines an exit point from a function where all data and control flow passes through.
 
-# Parameters
+### Parameters
 **FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
 
@@ -567,12 +575,13 @@ The annotation node for global variable is stored in the global scope.
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
+| Define Control Edges                                                                              | 4/5/2021  |
 | Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021  | | Resolved |
 | Define all nodes                                                                                  | 4/1/2021  | | Resolved |  
-| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  |  | Resolved |   
+| Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  | | Resolved |   
 | Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                           | Unresolved |   |
 | PDG capture C at the moment. Need more changes on handling C++ in future.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
-| In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
+| In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 | | Resolved |                                                                                                           | Unresolved |   |
 | In C program, add two level pointer example.                                                      | 3/17/2021 |                                                                                                           | Unresolved |   |
 | if an attributes can apply to more than one subtypes, make it an attribute of the type (a field). | 3/17/2021 |                                                                                                           | Unresolved |   |
 | SUBTYPEs are disjointed; union of SUBTYPES is TYPE.                                               | 3/17/2021 |                                                                                                           | Resolved   |   |
