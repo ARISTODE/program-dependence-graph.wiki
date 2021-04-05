@@ -72,7 +72,8 @@ Description:  Represents all other LLVM instructions not specified above.
 
 ### Variables
 ***
-* Description: Variable nodes denote where memory is created. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
+* Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
+* Notes: Is there another way to allocate memory in LLVM? I believe this is all of them.
 * Properties: 
               
               * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True, 
@@ -112,7 +113,7 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 
 ### Function Entry and Exit
 ***
-* Description: Function Entry and Exit nodes denote a singular point for control and dataflow to enter a function and exit a function.
+* Description: Function Entry and Exit nodes denote a singular point for control and dataflow to enter a function and exit a function. The function entry and exit nodes are both disjoint and represent the universe of possible entry/exit types.
 * Properties: 
               
               * areAllDisjoint(FUNCTIONENTRY, FUNCTIONEXIT) == True, 
@@ -126,7 +127,7 @@ Description: Defines an exit point from a function where all data and control fl
 
 ### Parameters
 ***
-* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters.
+* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters. These parameter types are disjoint and the union of their types is the universe of possible parameter types.
 * Properties: 
               
               * areAllDisjoint(FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True, 
