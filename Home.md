@@ -94,6 +94,13 @@ Description: Represents the allocation site for a _stack_ variable.
 Description: Represents the allocation site for a _heap_ variable.
 
 ### Annotations
+***
+* Description: Annotation nodes denote LLVM annotations.
+* Properties: 
+              
+              * areAllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == True, 
+              * isUniverse(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == True
+***
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
 
@@ -104,6 +111,13 @@ Description: Represents the annotation of a function.
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
 ### Function Entry and Exit
+***
+* Description: Function Entry and Exit nodes denote a singular point for control and dataflow to enter a function and exit a function.
+* Properties: 
+              
+              * areAllDisjoint(FUNCTIONENTRY, FUNCTIONEXIT) == True, 
+              * isUniverse(FUNCTIONENTRY, FUNCTIONEXIT) == True
+***
 **FUNCTIONENTRY**
 Description: Defines an entry point to a function where all data and control flow passes through.
 
@@ -111,6 +125,13 @@ Description: Defines an entry point to a function where all data and control flo
 Description: Defines an exit point from a function where all data and control flow passes through.
 
 ### Parameters
+***
+* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters.
+* Properties: 
+              
+              * areAllDisjoint(FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True, 
+              * isUniverse(FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True
+***
 **FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
 
@@ -455,7 +476,7 @@ In the greeter function, we a local variable **char* p** is defined and it's an 
 
 ## Parameter Trees
 
-In the **main** function, there is a call to the **encrypt** function, which takes takes a **char*** as the first argument. The parameter trees for the char* argument are consists of two nodes: the root node represents the char* parameter and the char child node represent the pointed char.
+In the **main** function, there is a call to the **encrypt** function, which takes a **char*** as the first argument. The parameter trees for the char* argument are consists of two nodes: the root node represents the char* parameter and the char child node represent the pointed char.
 
 ### PARAMETER_IN
 
