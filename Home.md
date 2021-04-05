@@ -44,8 +44,10 @@ Define sets of nodes that are disjoint and ones whos union will create the unive
 
 ***
 * Description: Node definitions for llvm instructions. Each type of instruction is disjoint and the union of all the instruction types creates the universe of all instructions.
-* Properties: areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True, 
-              isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True
+* Properties: 
+              
+              * areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True, 
+              * isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True
 ***
 
 
@@ -69,6 +71,13 @@ Description:  Represents an LLVM _switch_ instruction.
 Description:  Represents all other LLVM instructions not specified above.
 
 ### Variables
+***
+* Description: Variable nodes denote where memory is created.
+* Properties: 
+              
+              * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True, 
+              * isUniverse(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True
+***
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
 
