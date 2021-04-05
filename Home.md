@@ -91,20 +91,20 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 Description: Defines an entry point to a function where all data and control flow passes through.
 
 **FUNCTIONEXIT**
-Description: Defines an exit point to a function where all data and control flow passes through.
+Description: Defines an exit point from a function where all data and control flow passes through.
 
 # Parameters
 **FORMALIN**
-Description: Denotes a formal input parameter.
+Description: Denotes a formal input parameter associated with a function definition.
 
 **FORMALOUT**
-Description: Denotes a formal output parameter.
+Description: Denotes a formal output parameter associated with a function definition.
 
 **ACTUALIN**
-Description: Denotes an actual parameter.
+Description: Denotes an actual parameter associated with a function call.
 
 **ACTUALOUT**
-Description: Denotes an actual output parameter.
+Description: Denotes an actual output parameter associated with a function call.
 
 
 ---
