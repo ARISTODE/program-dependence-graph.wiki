@@ -149,33 +149,57 @@ Description: Denotes an actual output parameter associated with a function call.
 
 The following are the edge types defined in our current PDG implementation.
 ```c
-enum class EdgeType
-{
 	CONTROLDEP_CALLINV,
 	CONTROLDEP_CALLRET,
 	CONTROLDEP_ENTRY,
 	CONTROLDEP_BR,
 	CONTROLDEP_INDBR,
 	CONTROLDEP_SWITCH,
+
 	DATA_DEF_USE,
 	DATA_RAW,
 	DATA_READ,
-	DATA_ALIAS,
 	DATA_RET,
+	DATA_ALIAS,
+
 	PARAMETER_IN,
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
-	GLOBAL_DEP,
-	VAL_DEP,
+
+	VAR_DEP, // Propose changing GLOBAL_DEP to VAL_DEP
+
 	ANNO_FUNC,
 	ANNO_VAR,
 	TYPE_OTHEREDGE
-};
 ```
 
+## Edge Definitions
+### Control Dependency Edges
+***
+* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node.
+* **Line**: Black solid line with label {CONTROLDEP_[TYPE]}.
 
+* Properties: 
+- Every instruction node should be reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
+- **Assertion**: every instruction in the function body that are not in control blocks is directly reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Control dependence edge preserves the control structure inside a function when there is no goto statement in the program.
+***
+**CONTROLDEP_CALLINV**
+Description: CONTROLDEP_CALLINV edge connects a call site with the function entry point of callee. It indicates the control flow transition from the caller to callee.
 
-> add annotation edges
+**CONTROLDEP_CALLRET**
+Description: CONTROLDEP_CALLRET edge connects a return instruction with the corresponding call instruction of the caller. It indicates the control flow transition from the callee back to the caller.
+
+**CONTROLDEP_ENTRY**
+Description: Connects the function entry node with all the instructions in the function body.
+
+**CONTROLDEP_BR**
+Description: Connects a basic block's terminator to the control dependent basic block(s) following a branch instruction.
+
+**CONTROLDEP_INDBR**
+Description: Connects a basic block's terminator to the control-dependent basic block(s) following an indirect instruction.
+
+**CONTROLDEP_SWITCH**
+Description: Connects a basic block's terminator to the control-dependent basic block(s) following a switch instruction.
 
 
 
