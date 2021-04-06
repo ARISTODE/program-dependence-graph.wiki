@@ -28,7 +28,6 @@ ANNOTATION_GLOBAL,
 ANNOTATION_OTHER, 
 
 FUNCTIONENTRY,
-FUNCTIONEXIT,
 
 FORMALIN,
 FORMALOUT,
@@ -116,19 +115,11 @@ Description: Represents the annotation of a function.
 **ANNOTATION_OTHER**
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
-### Function Entry and Exit
-***
-* Description: Function Entry and Exit nodes denote a singular point for control and dataflow to enter a function and exit a function. The function entry and exit nodes are both disjoint and represent the universe of possible entry/exit types.
-* Properties: 
-              
-              * areAllDisjoint(FUNCTIONENTRY, FUNCTIONEXIT) == True, 
-              * isUniverse(FUNCTIONENTRY, FUNCTIONEXIT) == True
-***
+### Function Entry
 **FUNCTIONENTRY**
 Description: Defines an entry point to a function where all data and control flow passes through.
 
-**FUNCTIONEXIT**
-Description: Defines an exit point from a function where all data and control flow passes through.
+
 
 ### Parameters
 ***
