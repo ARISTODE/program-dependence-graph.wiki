@@ -1,27 +1,28 @@
 
 # PDG Specification (Version 1.0.1) (4/5/2021)
 
-## PDG Definition
 
-A PDG is a graphical representation of a program composed of nodes and edges.
+## PDG
 
+The Program Dependency Graph (PDG) is a graphical representation of salient portion of the LLVM IR of a program; it is composed of PDG nodes and PDG edges. We use a TYPE_SUBTYPE naming convention for PDG nodes and PDG edges. We define two properties that we will use below:
+* areAllDisjoint(...) : The specified sets are disjoint
+* isUniverse(...) = \<UNIV\> : The union of specified sets is the set \<UNIV\>
 
+## Nodes
+### Node Types Summary
 
-## Node Types
+The different types/subtypes of PDG nodes are listed below. 
 
 ```c
 INST_FUNCALL,
 INST_RET,
 INST_BR,
-INST_INDBR, // New proposed by Rob
-INST_SWITCH, // New proposed by Rob
-INST_OTHER,
+INST_OTHER,         // In the future, we may break out INST_INDBR and INST_SWITCH to capture the other types of brnachign intructions in LLVM
 
-VAR_STATICGLOBAL  // LLVM denotes global variables as a global with "common" linkage
+VAR_STATICGLOBAL    // LLVM denotes global variables as a global with "common" linkage
+VAR_STATICMODULE,   // LLVM denotes module variables as a global with "internal" linkage
 VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "internal" linkage
-VAR_STATICMODULE, // LLVM denotes module variables as a global with "internal" linkage
-VAR_STACK, // New proposed by Rob
-VAR_HEAP, // New proposed by Rob
+VAR_OTHER           // In the future we may also call out VART_STACK and VAR_HEAP
 
 ANNOTATION_VAR,   
 ANNOTATION_GLOBAL,
@@ -29,35 +30,23 @@ ANNOTATION_OTHER,
 
 FUNCTIONENTRY,
 
-FORMALIN,
-FORMALOUT,
-ACTUALIN,
+FORMALIN,   // clarify definitions with PSU
+FORMALOUT, 
+ACTUALIN,  
 ACTUALOUT
 ```
-
-Define sets of nodes that are disjoint and ones whos union will create the universe
-
 ---
-## Node Definitions
-***
-* Properties: 
+### Node Definitions
 
-               *areAllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FUNCTIONEXIT, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True
-***
-### Instructions
+We define each node type/sub-type below, and provide an example for each.
 
-***
-* Description: Node definitions for llvm instructions. Each type of instruction is disjoint and the union of all the instruction types creates the universe of all instructions.
-* Properties: 
-              
-              * areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True, 
-              * isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) == True
-***
+#### Instructions
 
-
+The PDG nodes representing LLVM instructions have the type \<INST\>_. For convenience we create separate subtypes for some instructions, and the rest are included in other.
 
 **INST_FUNCALL**
 Description: Represents an LLVM _call_ instruction.
+Example: 
 
 **INST_RET**
 Description:  Represents an LLVM _ret_ instruction.
@@ -65,16 +54,10 @@ Description:  Represents an LLVM _ret_ instruction.
 **INST_BR**
 Description:  Represents an LLVM _br_ instruction.
 
-**INST_INDBR**
-Description:  Represents an LLVM _indbr_ instruction.
-
-**INST_SWITCH**
-Description:  Represents an LLVM _switch_ instruction.
-
 **INST_OTHER**
 Description:  Represents all other LLVM instructions not specified above.
 
-### Variables
+#### Variables
 ***
 * Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
 * Notes: Is there another way to allocate memory in LLVM? I believe this is all of them.
@@ -86,19 +69,15 @@ Description:  Represents all other LLVM instructions not specified above.
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
 
-**VAR_STATICFUNCTION**
-Description: Represents the allocation site for a _static function_ variable.
-
 **VAR_STATICMODULE**
 Description: Represents the allocation site for a _static global_ variable.
 
-**VAR_STACK**
-Description: Represents the allocation site for a _stack_ variable.
+**VAR_STATICFUNCTION**
+Description: Represents the allocation site for a _static function_ variable.
 
-**VAR_HEAP**
-Description: Represents the allocation site for a _heap_ variable.
+**VAR_OTHER**
 
-### Annotations
+#### Annotations
 ***
 * Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes.
 * Properties: 
@@ -118,8 +97,6 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 ### Function Entry
 **FUNCTIONENTRY**
 Description: Defines an entry point to a function where all data and control flow passes through.
-
-
 
 ### Parameters
 ***
@@ -141,13 +118,24 @@ Description: Denotes an actual parameter associated with a function call.
 **ACTUALOUT**
 Description: Denotes an actual output parameter associated with a function call.
 
+## Node Type Properties
+
+We list some useful properties of node types and subtypes here.
+(XXX: Remind what allAreDisjoint and isUniverse means, no need to repeat.)
+
+---
+ 
+   * areAllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT)
+   * areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) 
+   * isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) = INST
 
 ---
 
 
-## Edges Types
+## Edges 
 
-The following are the edge types defined in our current PDG implementation.
+### Edge Types Summary
+We summaizee the PDG edge types below.
 ```c
 	CONTROLDEP_CALLINV,
 	CONTROLDEP_CALLRET,
