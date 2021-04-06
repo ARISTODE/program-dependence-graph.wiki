@@ -184,22 +184,22 @@ The following are the edge types defined in our current PDG implementation.
 - **Assertion**: every instruction in the function body that are not in control blocks is directly reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Control dependence edge preserves the control structure inside a function when there is no goto statement in the program.
 ***
 **CONTROLDEP_CALLINV**
-Description: CONTROLDEP_CALLINV edge connects a call site with the function entry point of callee. It indicates the control flow transition from the caller to callee.
+Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNCTIONENTRY node of callee. It indicates the control flow transition from the caller to callee.
 
 **CONTROLDEP_CALLRET**
-Description: CONTROLDEP_CALLRET edge connects a return instruction with the corresponding call instruction of the caller. It indicates the control flow transition from the callee back to the caller.
+Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the corresponding INST_FUNCALL of the caller. It indicates the control flow transition from the callee back to the caller.
 
 **CONTROLDEP_ENTRY**
-Description: Connects the function entry node with all the instructions in the function body.
+Description: Connects the FUNCTIONENTRY node with the first Inst_[TYPE] node inside each basic block not guarded by a control construct inside the function body.
 
 **CONTROLDEP_BR**
-Description: Connects a basic block's terminator to the control-dependent basic block(s) following a branch instruction.
+Description: Connects an INST_BR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
 
 **CONTROLDEP_INDBR**
-Description: Connects a basic block's terminator to the control-dependent basic block(s) following an indirect instruction.
+Description: Connects an INST_INDBR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
 
 **CONTROLDEP_SWITCH**
-Description: Connects a basic block's terminator to the control-dependent basic block(s) following a switch instruction.
+Description: Connects an INST_SWITH node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
 
 ### Data Dependency Edges
 ***
