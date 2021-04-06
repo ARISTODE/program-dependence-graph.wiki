@@ -221,6 +221,8 @@ Description: DATA_RET edge connects the return value to the call instruction in 
 **DATA_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is undirectional.
 
+Notes: Why are alias edgies undiretional?
+
 ### Parameter Tree Edges
 ***
 * Description: Parameter tree edges show data flow from the caller to callee and vice versa.
