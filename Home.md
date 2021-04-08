@@ -152,7 +152,7 @@ Description: Denotes an actual parameter that a caller associates with a functio
    * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 **PARAM_ACTUALOUT**
-Description: Denotes an actual parameter received by the caller after it has been modified during the function call.
+Description: Denotes an actual parameter received by the caller after the corresponding argument has been modified during the function call.
 
 * Example: 
    * Source Line: 26: 	greeter(username, &age);
