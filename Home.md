@@ -98,33 +98,34 @@ Description: Defines an entry point to a function where all incoming data and co
 Description: Denotes a formal input parameter associated with a function definition.
 
 **PARAM_FORMALOUT**
-Description: Denotes a formal output parameter associated with a function definition.
+Description: Denotes a formal output parameter associated with a function definition that appears when a PARAM_FORMALIN node is modified inside the function body.
 
 **PARAM_ACTUALIN**
 Description: Denotes an actual parameter associated with a function call.
 
 **PARAM_ACTUALOUT**
-Description: Denotes an actual output parameter associated with a function call.
+Description: Denotes an actual output parameter associated with a function call that appears when a PARAM_ACTUALIN node is modified during the function call.
 
 ## Node Type Properties
 
-We list some useful properties of node types and subtypes here.
-(XXX: Remind what allAreDisjoint and isUniverse means, no need to repeat.)
+Listed below are some useful properties of PDG node types and subtypes. Recall that AllDisjoint(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) indicates the set(s) specified are disjoint, meaning their intersection is empty. Universe(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) results in the union of the specified set(s).
 
----
+***
  
-   * areAllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT)
-   * areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) 
-   * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP)
-   * areAllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER)
-   * areAllDisjoint(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT)
+   * AllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT)
+   * AllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) 
+   * AllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP)
+   * AllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER)
+   * AllDisjoint(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT)
 
-   * isUniverse(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT) = PARAM
-   * isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) = INST
-   * isUniverse(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == VAR
-   * isUniverse(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == ANNOTATION
 
----
+   * Universe(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) = PDGNODES
+   * Universe(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) = INST
+   * Universe(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == VAR
+   * Universe(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == ANNOTATION
+   * Universe(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT) = PARAM
+
+***
 
 
 ## Edges 
