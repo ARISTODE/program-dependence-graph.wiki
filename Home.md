@@ -269,7 +269,7 @@ Description: Captures control dependencies not captured by the above.
 * **Line**: Black dotted line with label {DATADEP_[TYPE]}.
 ***
 **DATADEP_DEFUSE**
-Description: DATADEP_DEFUSE edge connects a def node (Either an Inst_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
+Description: DATADEP_DEFUSE edge connects a def node (Either an INST_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
 
 * Example:
    * Source 
