@@ -267,14 +267,38 @@ Description: Captures control dependencies not captured by the above.
 **DATADEP_DEFUSE**
 Description: DATADEP_DEFUSE edge connects a def node (Either an Inst_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
 
+* Example:
+   * Source 
+      * Source Line: 40: initkey(strlen(text));
+      * IR Line: 164:  %15 = call i64 @strlen(i8* %14) #7, !dbg !119
+   * Destination
+      * Source Line: 40: initkey(strlen(text));
+      * IR Line: 165:   %16 = trunc i64 %15 to i32, !dbg !119
+
 **DATADEP_RAW**
 Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write dependence. This is flow-sensitive. We use memory dependency LLVM pass to compute this information.
+
+* Example:
+   * Source 
+      * Source Line: 10: char* p = str;
+      * IR Line: 34: store i8* %6, i8** %5, align 8, !dbg !30
+   * Destination
+      * Source Line: 12:  printf("%s\n", p);
+      * IR Line: 35: %7 = load i8*, i8** %5, align 8, !dbg !32
 
 **DATADEP_READ**
 Description: DATA_READ connects two nodes where the source Inst_[Type] node and destination Inst_[Type] node both read the same memory.
 
 **DATADEP_RET**
 Description: DATA_RET edge connects the return value from an Inst_RET node to the corresponding INST_FUNCALL node in the caller function. It indicates the data flow from the return instruction to the call instruction
+
+* Example:
+   * Source 
+      * Source Line: 27:  return sz;
+      * IR Line: 138:    ret i32 %35, !dbg !93
+   * Destination
+      * Source Line: 41: int sz = encrypt(text, strlen(text));
+      * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
 
 **DATADEP_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
