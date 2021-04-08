@@ -377,11 +377,11 @@ Description: PARAMETER_IN edge represents interprocedural data flow from caller 
 
 * Example:
    * Source 
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
-   * Destination
       * Source Line: 26: 	greeter(username, &age);
       * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Destination
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
 **PARAMETER_OUT**
 Description: edge represents data flow from callee to caller. It connects
@@ -392,13 +392,15 @@ Description: edge represents data flow from callee to caller. It connects
 
 3. actual_out_tree node to the modified variable in the caller.
 
+
 * Example:
    * Source 
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
-   * Destination
       * Source Line: 9: 	void greeter (char *str, int* s) {
       * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Destination
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+
 
 
 **PARAMETER_FIELD**
