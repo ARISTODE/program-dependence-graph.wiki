@@ -246,9 +246,9 @@ Description: edge represents data flow from callee to caller. It connects
 **PARAMETER_FIELD**
 Description: PARAMETER_FIELD edge connects a parent parameter tree node to a child parameter tree node. 
 
-## Node Type Properties
+## Edge Type Properties
 
-Listed below are some useful properties of PDG node types and subtypes. Recall that AllDisjoint(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) indicates the set(s) specified are disjoint, meaning their intersection is empty. Universe(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) results in the union of the specified set(s).
+Listed below are the AllDisjoint and Universe properties of PDG edge types and subtypes.
 
 ***  
    * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
