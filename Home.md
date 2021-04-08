@@ -163,12 +163,12 @@ Description: Denotes an actual parameter received by the caller after the corres
 Listed below are some useful properties of PDG node types and subtypes. Recall that AllDisjoint(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) indicates the set(s) specified are disjoint, meaning their intersection is empty. Universe(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) results in the union of the specified set(s).
 
 ***  
-   * Universe(INST_FUNCALL, INST_RET, INST_BR, INST_OTHER) = INST
    * Every instruction in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is INST.
-   * Universe(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_OTHER) = VAR
+   * Universe(INST_FUNCALL, INST_RET, INST_BR, INST_OTHER) = INST
    * Every variable allocation in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is VAR.
-   * Universe(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) = ANNOTATION
+   * Universe(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_OTHER) = VAR
    * Every annotation in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is ANNOTATION.
+   * Universe(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) = ANNOTATION
    * Universe(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT) = PARAM
    * Universe(INST, VAR, ANNOTATION, FUNCTIONENTRY, PARAM) = PDGNODES
    * AllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_OTHER) 
