@@ -214,14 +214,46 @@ We summaizee the PDG edge types below.
 **CONTROLDEP_CALLINV**
 Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNCTIONENTRY node of callee. It indicates the control flow transition from the caller to callee.
 
+* Example:
+   * Source 
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Destination
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+
 **CONTROLDEP_CALLRET**
 Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the corresponding INST_FUNCALL of the caller. It indicates the control flow transition from the callee back to the caller.
+
+* Example:
+   * Source 
+      * Source Line: 27:  return sz;
+      * IR Line: 138:    ret i32 %35, !dbg !93
+   * Destination
+      * Source Line: 41: int sz = encrypt(text, strlen(text));
+      * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
 
 **CONTROLDEP_ENTRY**
 Description: Connects the FUNCTIONENTRY node with the first Inst_[TYPE] node inside each basic block not guarded by a control construct inside the function body.
 
+* Example:
+   * Source 
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Destination
+      * Source Line: 10:  char* p = str;
+      * IR Line: 25:    %3 = alloca i8*, align 8
+
 **CONTROLDEP_BR**
 Description: Connects an INST_BR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
+
+* Example:
+   * Source 
+      * Source Line: 25: for (i=0; i<sz; i++)
+      * IR Line: 106:  br i1 %11, label %12, label %34, !dbg !79
+   * Destination
+      * Source Line: 26:  ciphertext[i]=plaintext[i] ^ key[i];
+      * IR Line: 109:   %13 = load i8*, i8** %3, align 8, !dbg !80
 
 **CONTROLDEP_OTHER**
 Description: Captures control dependencies not captured by the above.
