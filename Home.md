@@ -67,7 +67,7 @@ Description:  Represents an LLVM _br_ instruction.
    * IR Line: 100:  br label %8, !dbg !74
 
 **INST_OTHER**
-Description:  Represents all other LLVM instructions not specified above.
+Description:  Represents all other LLVM instructions not specified above. Future implementations may include instructions for switch and indirect branches.
 
 #### Variables
 ***
