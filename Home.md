@@ -303,6 +303,14 @@ Description: DATA_RET edge connects the return value from an Inst_RET node to th
 **DATADEP_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
 
+* Example:
+   * Source 
+      * Source Line: 10: char* p = str;
+      * IR Line: 34: store i8* %6, i8** %5, align 8, !dbg !30
+   * Destination
+      * Source Line: 12:  printf("%s\n", p);
+      * IR Line: 35: %7 = load i8*, i8** %5, align 8, !dbg !32
+
 ### Annotations
 ***
 * Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
