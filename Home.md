@@ -2,7 +2,7 @@
 # PDG Specification (Version 1.0.1) (4/8/2021)
 This specification focuses on the PDG model definition only, the representation syntaxes for portable exchange and visualization will be addressed in a separate document.
 
-Companion files are added to provide a running example that will be referenced throughout this document.
+Companion files are added to provide a running example that will be referenced throughout this document. 
 ## PDG
 
 The Program Dependency Graph (PDG) is a graphical representation of salient portion of the LLVM IR of a program; it is composed of PDG nodes and PDG edges. We use a TYPE_SUBTYPE naming convention for PDG nodes and PDG edges. We define two properties that we will use below:
