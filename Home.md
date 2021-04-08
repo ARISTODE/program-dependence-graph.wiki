@@ -30,7 +30,7 @@ ANNOTATION_OTHER,
 
 FUNCTIONENTRY,
 
-FORMALIN,   // clarify definitions with PSU
+FORMALIN,   
 FORMALOUT, 
 ACTUALIN,  
 ACTUALOUT
@@ -60,11 +60,9 @@ Description:  Represents all other LLVM instructions not specified above.
 #### Variables
 ***
 * Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
-* Notes: Is there another way to allocate memory in LLVM? I believe this is all of them.
 * Properties: 
               
-              * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True, 
-              * isUniverse(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == True
+             
 ***
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
@@ -82,8 +80,7 @@ Description: Represents the allocation site for a _static function_ variable.
 * Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes.
 * Properties: 
               
-              * areAllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == True, 
-              * isUniverse(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == True
+              
 ***
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
@@ -96,15 +93,14 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 
 ### Function Entry
 **FUNCTIONENTRY**
-Description: Defines an entry point to a function where all data and control flow passes through.
+Description: Defines an entry point to a function where all incoming data and control flow passes through.
 
 ### Parameters
 ***
 * Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters. These parameter types are disjoint and the union of their types is the universe of possible parameter types.
 * Properties: 
               
-              * areAllDisjoint(FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True, 
-              * isUniverse(FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT) == True
+             
 ***
 **FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
@@ -127,7 +123,14 @@ We list some useful properties of node types and subtypes here.
  
    * areAllDisjoint(INST_*, VAR_*, ANNOTATION_*, FUNCTIONENTRY, FORMALIN, FORMALOUT, ACTUALIN, ACTUALOUT)
    * areAllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) 
+   * areAllDisjoint(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP)
+   * areAllDisjoint(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER)
+   * areAllDisjoint(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT)
+
+   * isUniverse(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT) = PARAM
    * isUniverse(INST_FUNCALL, INST_RET, INST_BR, INST_INDBR, INST_SWITCH, INST_OTHER) = INST
+   * isUniverse(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_STACK, VAR_HEAP) == VAR
+   * isUniverse(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) == ANNOTATION
 
 ---
 
