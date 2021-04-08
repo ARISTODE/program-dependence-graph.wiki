@@ -248,7 +248,7 @@ Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node ins
       * IR Line: 25:    %3 = alloca i8*, align 8
 
 **CONTROLDEP_BR**
-Description: Connects an INST_BR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
+Description: Connects an INST_BR node to the control-dependent basic block(s)'s first INST_[TYPE] node.
 
 * Example:
    * Source 
