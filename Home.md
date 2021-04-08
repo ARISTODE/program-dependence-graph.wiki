@@ -246,6 +246,26 @@ Description: edge represents data flow from callee to caller. It connects
 **PARAMETER_FIELD**
 Description: PARAMETER_FIELD edge connects a parent parameter tree node to a child parameter tree node. 
 
+## Node Type Properties
+
+Listed below are some useful properties of PDG node types and subtypes. Recall that AllDisjoint(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) indicates the set(s) specified are disjoint, meaning their intersection is empty. Universe(<set<sub>1</sub>>, <set<sub>2</sub>>, ..., <set<sub>n</sub>>) results in the union of the specified set(s).
+
+***  
+   * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
+   * Universe(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) = DATADEP
+   * Universe(ANNO_FUNC, ANNO_VAR, ANNO_OTHER) = ANNO
+   * Universe(VARDEP_STATIC, VARDEP_OTHER) = VARDEP
+   * Universe(PARAMETER_IN, PARAMETER_OUT, PARAMETER_FIELD) = PARAMETER
+   * Universe(CONTROLDEP, DATADEP, ANNO, VARDEP, PARAMETER) = PDGEDGES
+   * AllDisjoint(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) 
+   * AllDisjoint(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) 
+   * AllDisjoint(ANNO_FUNC, ANNO_VAR, ANNO_OTHER)
+   * AllDisjoint(VARDEP_STATIC, VARDEP_OTHER)
+   * AllDisjoint(PARAMETER_IN, PARAMETER_OUT, PARAMETER_FIELD)
+   * AllDisjoint(CONTROLDEP, DATADEP, ANNO, VARDEP, PARAMETER)
+***
+
+
 
 ## Example Program
 
