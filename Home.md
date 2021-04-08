@@ -210,9 +210,10 @@ Description: Connects ANNOTATION to VAR nodes.
 **ANNO_OTHER**
 Description: Connects a node to an unused annotation type.
 
-### Variables
+### Variable Dependencies
 ***
-**Line**: Unknown.
+* Description: Variable dependency edges connect variable nodes to their first use. They have type: \<VARDEP\>_. Each type of VARDEPedge is disjoint and the union of each type is the universe of possible VARDEP edges. 
+* **Line**: Unknown.
 ***
 **VARDEP_STATIC**
 Description: Connects static variable nodes to their first use by an instruction node.
