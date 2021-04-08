@@ -275,7 +275,7 @@ Listed below are the AllDisjoint and Universe properties of PDG edge types and s
 ## Change History
 
 | Version | Date      | Comments |
-|---------|-----------|          |
+|---------|-----------|-----------|
 | 1.0.1   | 4/8/2021  | Added node and PDG definitions/properties and updated edge definitions/properties. Included example illustrating most nodes/edges. |
 | 1.0.0   | 3/26/2021 | Initial Version|
 
@@ -284,13 +284,13 @@ Listed below are the AllDisjoint and Universe properties of PDG edge types and s
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
-| Define Control Edges                                                                              | 4/5/2021  |
+| Define Control Edges                                                                              | 4/5/2021  | | Resolved |
 | Define a PDG (a graph with nodes and edges)                                                       | 4/1/2021  | | Resolved |
 | Define all nodes                                                                                  | 4/1/2021  | | Resolved |  
 | Try Structure the nodes such that node types are disjoint                                         | 4/1/2021  | | Resolved |   
-| Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                           | Unresolved |   |
+| Add an example for CONTROLDEP_IND_BR                                                              | 3/26/2021 |                                                                                                        | Not needed at this time | N/A |
 | PDG capture C at the moment. Need more changes on handling C++ in future.                         | 3/17/2021 |                                                                                                           | Unresolved |   |
-| In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 | | Resolved |                                                                                                           | Unresolved |   |
+| In C program, add function pointer (invoke) and indirect branch examples.                         | 3/17/2021 | | Resolved |                                                                                                           | Not needed at this time | N/A  |
 | In C program, add two level pointer example.                                                      | 3/17/2021 |                                                                                                           | Unresolved |   |
 | if an attributes can apply to more than one subtypes, make it an attribute of the type (a field). | 3/17/2021 |                                                                                                           | Unresolved |   |
 | SUBTYPEs are disjointed; union of SUBTYPES is TYPE.                                               | 3/17/2021 |                                                                                                           | Resolved   |   |
