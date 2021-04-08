@@ -132,15 +132,14 @@ Description: Defines an entry point to a function.
 * Description: Parameter nodes denote formal input/output parameters or actual input/output parameters and have the type \<PARAM\>_. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
 ***
 **PARAM_FORMALIN**
-Description: Denotes a formal input parameter associated with a function definition.
+Description: Associated with every formal parameter in a function is a PARAM_FORMALIN node.
 
 * Example: 
    * Source Line: 9: 	void greeter (char *str, int* s) {
    * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
 **PARAM_FORMALOUT**
-Description: Denotes a formal output parameter associated with a function definition that appears when a PARAM_FORMALIN node is modified inside the function body.
-
+Description: Associated with every formal parameter in a function that is modified in the function body is a PARAM_FORMALOUT node.
 * Example: 
    * Source Line: 9: 	void greeter (char *str, int* s) {
    * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
