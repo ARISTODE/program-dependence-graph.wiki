@@ -226,7 +226,7 @@ Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNC
       * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 **CONTROLDEP_CALLRET**
-Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the corresponding INST_FUNCALL of the caller. It indicates the control flow transition from the callee back to the caller.
+Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the corresponding INST_FUNCALL of the caller. It indicates the control flow transition from the callee back to the caller. If there are multiple INST_RET instructions, they will map to the same INST_FUNCALL node.
 
 * Example:
    * Source 
