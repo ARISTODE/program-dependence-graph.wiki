@@ -145,14 +145,14 @@ Description: Associated with every formal parameter in a function that is modifi
    * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
 **PARAM_ACTUALIN**
-Description: Denotes an actual parameter associated with a function call.
+Description: Denotes an actual parameter that a caller associates with a function call.
 
 * Example: 
    * Source Line: 26: 	greeter(username, &age);
    * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 **PARAM_ACTUALOUT**
-Description: Denotes an actual output parameter associated with a function call that appears when a PARAM_ACTUALIN node is modified during the function call.
+Description: Denotes an actual parameter received by the caller after it has been modified during the function call.
 
 * Example: 
    * Source Line: 26: 	greeter(username, &age);
