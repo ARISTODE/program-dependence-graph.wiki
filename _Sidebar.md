@@ -20,5 +20,5 @@
 * [Change History](https://github.com/ARISTODE/program-dependence-graph/wiki#change-history)
 * [Requests](https://github.com/ARISTODE/program-dependence-graph/wiki#requests)
 ***
-* [C Code Example](https://github.com/ARISTODE/program-dependence-graph/blob/main/Edge_Specification/test_encrypt_script.c)
-* [LLVM IR Example](https://github.com/ARISTODE/program-dependence-graph/blob/main/Edge_Specification/test_encrypt_script.ll)
+* [C Code Example](https://github.com/ARISTODE/program-dependence-graph/blob/main/Edge_Specification/example.c)
+* [LLVM IR Example](https://github.com/ARISTODE/program-dependence-graph/blob/main/Edge_Specification/example.ll)
