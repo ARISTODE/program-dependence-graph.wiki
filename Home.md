@@ -42,7 +42,7 @@ We define each node type/sub-type below, and provide an example for each.
 
 #### Instructions
 ***
-Description: The PDG nodes representing LLVM instructions have the type \<INST\>_. For convenience we create separate subtypes for some instructions, and the rest are included in other.
+Description: The PDG nodes representing LLVM instructions have the type \<INST\>_. For convenience we create separate subtypes for some instructions, and the rest are included in other. Each type of instruction node is disjoint and the union of each type is the universe of possible instruction nodes.
 ***
 **INST_FUNCALL**
 Description: Represents an LLVM _call_ instruction.
