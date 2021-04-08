@@ -266,13 +266,18 @@ Listed below are the AllDisjoint and Universe properties of PDG edge types and s
    * AllDisjoint(CONTROLDEP, DATADEP, ANNO, VARDEP, PARAMETER)
 ***
 
+## Limitations
+* Handles subset of the C language (excludes C++ etc.)
+* Does not support goto statements
+* Does not support function pointers
 
 
 ## Change History
 
-| Version | Date      |
-|---------|-----------|
-| 1.0.0   | 3/26/2021 |
+| Version | Date      | Comments |
+|---------|-----------|          |
+| 1.0.1   | 4/8/2021  | Added node and PDG definitions/properties and updated edge definitions/properties. Included example illustrating most nodes/edges. |
+| 1.0.0   | 3/26/2021 | Initial Version|
 
 
 ## Pending Requests
