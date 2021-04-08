@@ -237,7 +237,7 @@ Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the correspo
       * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
 
 **CONTROLDEP_ENTRY**
-Description: Connects the FUNCTIONENTRY node with the first Inst_[TYPE] node inside each basic block not guarded by a control construct inside the function body.
+Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node inside each basic block not guarded by a control construct inside the function body.
 
 * Example:
    * Source 
