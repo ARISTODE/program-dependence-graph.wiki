@@ -59,7 +59,7 @@ Description:  Represents all other LLVM instructions not specified above.
 
 #### Variables
 ***
-* Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.             
+* Description: Variable nodes denote where memory is allocated and have the type \<VAR\>_. Each type of variable node is disjoint and the union of each type is the universe of possible variable nodes.             
 ***
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
@@ -75,7 +75,7 @@ Description: Represents a variable allocation site not captured by VAR_STATICGLO
 
 #### Annotations
 ***
-* Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
+* Description: Annotation nodes denote LLVM annotations and have the type \<ANNOTATION\>_. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
 ***
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
@@ -92,7 +92,7 @@ Description: Defines an entry point to a function where all incoming data and co
 
 ### Parameters
 ***
-* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
+* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters and have the type \<PARAM\>_. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
 ***
 **PARAM_FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
