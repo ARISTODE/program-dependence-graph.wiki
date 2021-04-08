@@ -320,8 +320,24 @@ Description: DATA_ALIAS edge connects two nodes that have may_alias relations. N
 **ANNO_FUNC**
 Description: Connects ANNOTATION nodes to FUNCTIONENTRY nodes.
 
+* Example:
+   * Source 
+      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+      * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
+   * Destination
+      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+      * IR Line: 88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {
+
 **ANNO_VAR**
 Description: Connects ANNOTATION to VAR nodes.
+
+* Example:
+   * Source 
+      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
+      * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+   * Destination
+      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
+      * IR Line: 145:   %3 = alloca [20 x i8], align 16
 
 **ANNO_OTHER**
 Description: Connects a node to an unused annotation type.
@@ -332,10 +348,18 @@ Description: Connects a node to an unused annotation type.
 * **Line**: Unknown.
 ***
 **VARDEP_STATIC**
-Description: Connects static variable nodes to their first use by an instruction node.
+Description: Connects static variable nodes to their use by an instruction node.
+
+* Example:
+   * Source 
+      * Source Line: 5: char __attribute__((annotate("sensitive"))) *key ;
+      * IR Line: 9:  @key = common dso_local global i8* null, align 8, !dbg !14
+   * Destination
+      * Source Line: 18: key = (char *) (malloc (sz));
+      * IR Line: 56:  store i8* %5, i8** @key, align 8, !dbg !45
 
 **VARDEP_OTHER**
-Description: Connects other variable nodes to their first use by an instruction node.
+Description: Connects other variable nodes to their use by an instruction node.
 
 
 ### Parameter Tree Edges
@@ -349,7 +373,15 @@ Description: PARAMETER_IN edge represents interprocedural data flow from caller 
 
 1. actual_parameter_in_tree node and formal_in tree nodes
 
-2. formal_in_tree node and the IR variables that correspond to these formal_in_tree nodes in the callee. 
+2. formal_in_tree node and the IR variables that correspond to these formal_in_tree nodes in the callee.
+
+* Example:
+   * Source 
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Destination
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 **PARAMETER_OUT**
 Description: edge represents data flow from callee to caller. It connects
@@ -360,8 +392,25 @@ Description: edge represents data flow from callee to caller. It connects
 
 3. actual_out_tree node to the modified variable in the caller.
 
+* Example:
+   * Source 
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Destination
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+
+
 **PARAMETER_FIELD**
 Description: PARAMETER_FIELD edge connects a parent parameter tree node to a child parameter tree node. 
+
+* Example:
+   * Source 
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Destination
+      * Source Line: 26: 	greeter(username, &age);
+      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 ## Edge Type Properties
 
