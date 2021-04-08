@@ -321,8 +321,8 @@ Description: DATA_ALIAS edge connects two nodes that have may_alias relations. N
 * **Line**:  green dash line with label ANNO_[TYPE]}.
 ***
 
-**ANNO_FUNC**
-Description: Connects ANNOTATION nodes to FUNCTIONENTRY nodes.
+**ANNO_GLOBAL**
+Description: Connects ANNOTATION_GLOBAL nodes to FUNCTIONENTRY nodes or VAR_STATIC* nodes.
 
 * Example:
    * Source 
