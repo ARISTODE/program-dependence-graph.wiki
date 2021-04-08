@@ -164,11 +164,11 @@ Listed below are some useful properties of PDG node types and subtypes. Recall t
 
 ***  
    * Universe(INST_FUNCALL, INST_RET, INST_BR, INST_OTHER) = INST
-   * Every instruction in an LLVM IR instance will have a corresponding INST node in the PDG
+   * Every instruction in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is INST.
    * Universe(VAR_STATICGLOBAL, VAR_STATICFUNCTION, VAR_STATICMODULE, VAR_OTHER) = VAR
-   * Every variable allocation in an LLVM IR instance will have a corresponding VAR node in the PDG
+   * Every variable allocation in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is VAR.
    * Universe(ANNOTATION_VAR, ANNOTATION_GLOBAL, ANNOTATION_OTHER) = ANNOTATION
-   * Every annotation in an LLVM IR instance will have a corresponding ANNOTATION node in the PDG
+   * Every annotation in an LLVM IR instance will have a corresponding node in the PDG, and the set of these nodes is ANNOTATION.
    * Universe(PARAM_FORMALIN, PARAM_FORMALOUT, PARAM_ACTUALIN, PARAM_ACTUALOUT) = PARAM
    * Universe(INST, VAR, ANNOTATION, FUNCTIONENTRY, PARAM) = PDGNODES
    * AllDisjoint(INST_FUNCALL, INST_RET, INST_BR, INST_OTHER) 
