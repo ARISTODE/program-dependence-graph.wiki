@@ -178,7 +178,7 @@ Description: Captures control dependencies not captured by the above.
 ### Data Dependency Edges
 ***
 * Description: Data dependency edges are used to indicate that the source node refers to data used by the destination node and have type: \<DATADEP\>_. Each type of DATADEP edge is disjoint and the union of each type is the universe of possible DATADEP edges. 
-**Line**: Black dotted line with label {DATADEP_[TYPE]}.
+* **Line**: Black dotted line with label {DATADEP_[TYPE]}.
 ***
 **DATADEP_DEFUSE**
 Description: DATADEP_DEFUSE edge connects a def node (Either an Inst_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
@@ -198,7 +198,7 @@ Description: DATA_ALIAS edge connects two nodes that have may_alias relations. N
 ### Annotations
 ***
 * Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
-**Line**:  green dash line with label ANNO_[TYPE]}.
+* **Line**:  green dash line with label ANNO_[TYPE]}.
 ***
 
 **ANNO_FUNC**
@@ -224,7 +224,7 @@ Description: Connects other variable nodes to their first use by an instruction 
 ### Parameter Tree Edges
 ***
 * Description: Parameter tree edges show data flow from the caller to callee and vice versa denoted with type: \<PARAMETER\>_. Each type of PARAMETER edge is disjoint and the union of each type is the universe of possible PARAMETER edges. 
-**Line**: Blue dash line with label {PARAMETER_[TYPE]}.
+* **Line**: Blue dash line with label {PARAMETER_[TYPE]}.
 ***
 
 **PARAMETER_IN**
