@@ -133,8 +133,7 @@ We summaizee the PDG edge types below.
 	CONTROLDEP_CALLRET,
 	CONTROLDEP_ENTRY,
 	CONTROLDEP_BR,
-	CONTROLDEP_INDBR,
-	CONTROLDEP_SWITCH,
+	CONTROLDEP_OTHER,
 
 	DATA_DEF_USE,
 	DATA_RAW,
@@ -142,26 +141,23 @@ We summaizee the PDG edge types below.
 	DATA_RET,
 	DATA_ALIAS,
 
+	ANNO_FUNC,
+	ANNO_VAR,
+        ANNO_OTHER,
+
+        VARDEP_STATIC, // Propose changing GLOBAL_DEP to VARDEP_STATIC
+        VARDEP_OTHER,  
+
 	PARAMETER_IN,
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
-
-	VAR_DEP, // Propose changing GLOBAL_DEP to VAL_DEP
-
-	ANNO_FUNC,
-	ANNO_VAR,
-	TYPE_OTHEREDGE
 ```
 
 ## Edge Definitions
 ### Control Dependency Edges
 ***
-* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node.
+* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Additionally, every instruction in the function body that is not guarded is directly reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
 * **Line**: Black solid line with label {CONTROLDEP_[TYPE]}.
-
-* Properties: 
-- Every instruction node should be reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
-- **Assertion**: every instruction in the function body that are not in control blocks is directly reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Control dependence edge preserves the control structure inside a function when there is no goto statement in the program.
 ***
 **CONTROLDEP_CALLINV**
 Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNCTIONENTRY node of callee. It indicates the control flow transition from the caller to callee.
@@ -175,40 +171,35 @@ Description: Connects the FUNCTIONENTRY node with the first Inst_[TYPE] node ins
 **CONTROLDEP_BR**
 Description: Connects an INST_BR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
 
-**CONTROLDEP_INDBR**
-Description: Connects an INST_INDBR node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
+**CONTROLDEP_OTHER**
+Description: Captures control dependencies not captured by the above.
 
-**CONTROLDEP_SWITCH**
-Description: Connects an INST_SWITH node to the control-dependent basic block(s)'s first Inst_[TYPE] node.
 
 ### Data Dependency Edges
 ***
-* Description: Data dependency edges are used to indicate that the source node refers to data used by the destination node.
-**Line**: Black dotted line with label {DATA_[TYPE]}.
+* Description: Data dependency edges are used to indicate that the source node refers to data used by the destination node and have type: \<DATADEP\>_. Each type of DATADEP edge is disjoint and the union of each type is the universe of possible DATADEP edges. 
+**Line**: Black dotted line with label {DATADEP_[TYPE]}.
 ***
-**DATA_DEF_USE**
-Description: DATA_DEF_USE edge connects a def node (Either an Inst_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
+**DATADEP_DEFUSE**
+Description: DATADEP_DEFUSE edge connects a def node (Either an Inst_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
 
-**DATA_RAW**
+**DATADEP_RAW**
 Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write dependence. This is flow-sensitive. We use memory dependency LLVM pass to compute this information.
 
-**DATA_READ**
+**DATADEP_READ**
 Description: DATA_READ connects two nodes where the source Inst_[Type] node and destination Inst_[Type] node both read the same memory.
 
-**DATA_RET**
-Description: DATA_RET edge connects the return value from an Inst_[Type] node to the corresponding INST_FUNCALL node in the caller function.  It indicates the data flow from the return instruction to the call instruction
+**DATADEP_RET**
+Description: DATA_RET edge connects the return value from an Inst_[Type] node to the corresponding INST_FUNCALL node in the caller function. It indicates the data flow from the return instruction to the call instruction
 
-Note: Why not use the return instruction node instead of any instruction?
+**DATADEP_ALIAS**
+Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
 
-**DATA_ALIAS**
-Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is undirectional.
-
-Notes: Why are alias edgies undiretional?
 
 ### Parameter Tree Edges
 ***
-* Description: Parameter tree edges show data flow from the caller to callee and vice versa.
-**Line**: Blue dash line with label {P_[TYPE]}.
+* Description: Parameter tree edges show data flow from the caller to callee and vice versa denoted with type: \<PARAMETER\>_. Each type of PARAMETER edge is disjoint and the union of each type is the universe of possible PARAMETER edges. 
+**Line**: Blue dash line with label {PARAMETER_[TYPE]}.
 ***
 
 **PARAMETER_IN**
@@ -232,15 +223,15 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
 
 ### Annotations
 ***
-* Description: Annotation Nodes are connected to annotated nodes with ANNO_VAR edge type.
+* Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
 **Line**:  green dash line with label ANNO_[TYPE]}.
 ***
 
 **ANNO_FUNC**
-Description: Connects functions to annotation nodes.
+Description: Connects ANNOTATION nodes to FUNCTIONENTRY nodes.
 
 **ANNO_VAR**
-Description: Connects variables to annotation nodes.
+Description: Connects ANNOTATION to VAR nodes.
 
 **ANNO_OTHER**
 Description: Connects a node to an unused annotation type.
