@@ -280,11 +280,11 @@ Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write depen
 
 * Example:
    * Source 
-      * Source Line: 10: char* p = str;
-      * IR Line: 34: store i8* %6, i8** %5, align 8, !dbg !30
+      * Source Line: 25: for (i=0; i<sz; i++)
+      * IR Line: 93: store i32 %1, i32* %4, align 4
    * Destination
-      * Source Line: 12:  printf("%s\n", p);
-      * IR Line: 35: %7 = load i8*, i8** %5, align 8, !dbg !32
+      * Source Line: 25:  for (i=0; i<sz; i++)
+      * IR Line: 95: %5 = load i32, i32* %4, align 4, !dbg !69
 
 **DATADEP_READ**
 Description: DATA_READ connects two nodes where the source Inst_[Type] node and destination Inst_[Type] node both read the same memory.
