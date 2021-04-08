@@ -110,7 +110,7 @@ Description: Represents the annotation of a variable.
 
 
 **ANNOTATION_GLOBAL**
-Description: Represents the annotation of a function.
+Description: Represents the annotation of a function or global variabls.
 
 * Example: 
    * Source Line: 23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
