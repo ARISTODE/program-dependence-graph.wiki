@@ -280,7 +280,7 @@ Listed below are the AllDisjoint and Universe properties of PDG edge types and s
 | 1.0.0   | 3/26/2021 | Initial Version|
 
 
-## Pending Requests
+## Requests
 
 | Request                                                                                           | Date      | Description                                                                                               | Status     |   |
 |---------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------|------------|---|
