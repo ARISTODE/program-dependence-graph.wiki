@@ -121,7 +121,7 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 
 ### Function Entry
 **FUNCTIONENTRY**
-Description: Defines an entry point to a function where all incoming data and control flow passes through.
+Description: Defines an entry point to a function.
 
 * Example: 
    * Source Line: 17: 	void initkey (int sz) {
