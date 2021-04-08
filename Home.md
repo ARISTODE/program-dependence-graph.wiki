@@ -251,6 +251,7 @@ Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node ins
 Description: Connects an INST_BR node to the control-dependent basic block(s)'s first INST_[TYPE] node.
 
 * Example:
+   In the example label %12 corresponds to line 108
    * Source 
       * Source Line: 25: for (i=0; i<sz; i++)
       * IR Line: 106:  br i1 %11, label %12, label %34, !dbg !79
