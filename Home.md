@@ -71,6 +71,7 @@ Description: Represents the allocation site for a _static global_ variable.
 Description: Represents the allocation site for a _static function_ variable.
 
 **VAR_OTHER**
+Description: Represents a variable allocation site not captured by VAR_STATICGLOBAL, VAR_STATICMODULE, or VAR_STATICFUNCTION.
 
 #### Annotations
 ***
