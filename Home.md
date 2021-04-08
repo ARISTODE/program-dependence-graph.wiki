@@ -195,6 +195,31 @@ Description: DATA_RET edge connects the return value from an Inst_[Type] node to
 **DATADEP_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
 
+### Annotations
+***
+* Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
+**Line**:  green dash line with label ANNO_[TYPE]}.
+***
+
+**ANNO_FUNC**
+Description: Connects ANNOTATION nodes to FUNCTIONENTRY nodes.
+
+**ANNO_VAR**
+Description: Connects ANNOTATION to VAR nodes.
+
+**ANNO_OTHER**
+Description: Connects a node to an unused annotation type.
+
+### Variables
+***
+**Line**: Unknown.
+***
+**VARDEP_STATIC**
+Description: Connects static variable nodes to their first use by an instruction node.
+
+**VARDEP_OTHER**
+Description: Connects other variable nodes to their first use by an instruction node.
+
 
 ### Parameter Tree Edges
 ***
@@ -220,37 +245,6 @@ Description: edge represents data flow from callee to caller. It connects
 
 **PARAMETER_FIELD**
 Description: PARAMETER_FIELD edge connects a parent parameter tree node to a child parameter tree node. 
-
-### Annotations
-***
-* Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
-**Line**:  green dash line with label ANNO_[TYPE]}.
-***
-
-**ANNO_FUNC**
-Description: Connects ANNOTATION nodes to FUNCTIONENTRY nodes.
-
-**ANNO_VAR**
-Description: Connects ANNOTATION to VAR nodes.
-
-**ANNO_OTHER**
-Description: Connects a node to an unused annotation type.
-
-### Variables
-***
-**Line**: Unknown.
-***
-**VAR_DEP**
-Description: Connects variable node to first use in an instruction node.
-
-### Other
-***
-**Line**: Unknown.
-***
-**OTHEREDGE**
-Description: Contains any edge between nodes not captured by the above.
-
-
 
 
 ## Example Program
