@@ -406,11 +406,11 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
 
 * Example:
    * Source 
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
    * Destination
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+      * Source Line: 9: 	void greeter (char *str, int* s) {
+      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
 ## Edge Type Properties
 
