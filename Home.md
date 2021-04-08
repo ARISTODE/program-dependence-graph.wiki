@@ -190,7 +190,7 @@ Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write depen
 Description: DATA_READ connects two nodes where the source Inst_[Type] node and destination Inst_[Type] node both read the same memory.
 
 **DATADEP_RET**
-Description: DATA_RET edge connects the return value from an Inst_[Type] node to the corresponding INST_FUNCALL node in the caller function. It indicates the data flow from the return instruction to the call instruction
+Description: DATA_RET edge connects the return value from an Inst_RET node to the corresponding INST_FUNCALL node in the caller function. It indicates the data flow from the return instruction to the call instruction
 
 **DATADEP_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
