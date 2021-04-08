@@ -1,6 +1,6 @@
 
 # PDG Specification (Version 1.0.1) (4/8/2021)
-
+This specification focuses on the PDG model definition only, the representation syntaxes for portable exchange and visualization will be addressed in a separate document.
 
 ## PDG
 
