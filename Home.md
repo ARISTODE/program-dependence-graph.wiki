@@ -46,13 +46,24 @@ Description: The PDG nodes representing LLVM instructions have the type \<INST\>
 ***
 **INST_FUNCALL**
 Description: Represents an LLVM _call_ instruction.
-Example: 
+
+* Example: 
+   * Source Line: 36: greeter(username, &age);
+   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 **INST_RET**
 Description:  Represents an LLVM _ret_ instruction.
 
+* Example: 
+   * Source Line: 27:     return sz;
+   * IR Line: 138:  ret i32 %35, !dbg !93
+
 **INST_BR**
 Description:  Represents an LLVM _br_ instruction.
+
+* Example: 
+   * Source Line: 25: 	for (i=0; i<sz; i++)
+   * IR Line: 100:  br label %8, !dbg !74
 
 **INST_OTHER**
 Description:  Represents all other LLVM instructions not specified above.
@@ -64,11 +75,23 @@ Description:  Represents all other LLVM instructions not specified above.
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
 
+* Example: 
+   * Source Line: 6: 	char *ciphertext;
+   * IR Line: 11:  @ciphertext = common dso_local global i8* null, align 8, !dbg !16
+
 **VAR_STATICMODULE**
 Description: Represents the allocation site for a _static global_ variable.
 
+* Example: 
+   * Source Line: 7: 	static unsigned int i;
+   * IR Line: 10:  @i = internal global i32 0, align 4, !dbg !18
+
 **VAR_STATICFUNCTION**
 Description: Represents the allocation site for a _static function_ variable.
+
+* Example: 
+   * Source Line: 11: 	static int sample_static = 1;
+   * IR Line: 6:  @greeter.sample_static = internal global i32 1, align 4, !dbg !0
 
 **VAR_OTHER**
 Description: Represents a variable allocation site not captured by VAR_STATICGLOBAL, VAR_STATICMODULE, or VAR_STATICFUNCTION.
@@ -80,8 +103,17 @@ Description: Represents a variable allocation site not captured by VAR_STATICGLO
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
 
+* Example: 
+   * Source Line: 32: 	char __attribute__((annotate("sensitive")))username[20];
+   * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+
+
 **ANNOTATION_GLOBAL**
 Description: Represents the annotation of a function.
+
+* Example: 
+   * Source Line: 23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+   * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
 
 **ANNOTATION_OTHER**
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
@@ -90,6 +122,10 @@ Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATI
 **FUNCTIONENTRY**
 Description: Defines an entry point to a function where all incoming data and control flow passes through.
 
+* Example: 
+   * Source Line: 17: 	void initkey (int sz) {
+   * IR Line: 49:  define dso_local void @initkey(i32 %0) #0 !dbg !38 {
+
 ### Parameters
 ***
 * Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters and have the type \<PARAM\>_. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
@@ -97,14 +133,30 @@ Description: Defines an entry point to a function where all incoming data and co
 **PARAM_FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
 
+* Example: 
+   * Source Line: 9: 	void greeter (char *str, int* s) {
+   * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+
 **PARAM_FORMALOUT**
 Description: Denotes a formal output parameter associated with a function definition that appears when a PARAM_FORMALIN node is modified inside the function body.
+
+* Example: 
+   * Source Line: 9: 	void greeter (char *str, int* s) {
+   * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
 **PARAM_ACTUALIN**
 Description: Denotes an actual parameter associated with a function call.
 
+* Example: 
+   * Source Line: 26: 	greeter(username, &age);
+   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+
 **PARAM_ACTUALOUT**
 Description: Denotes an actual output parameter associated with a function call that appears when a PARAM_ACTUALIN node is modified during the function call.
+
+* Example: 
+   * Source Line: 26: 	greeter(username, &age);
+   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
 
 ## Node Type Properties
 
