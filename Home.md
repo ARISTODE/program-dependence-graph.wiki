@@ -340,7 +340,7 @@ Description: Connects ANNOTATION to VAR nodes.
       * IR Line: 145:   %3 = alloca [20 x i8], align 16
 
 **ANNO_OTHER**
-Description: Connects a node to an unused annotation type.
+Description: Connects a PDG node to an annotation type not captured by the above.
 
 ### Variable Dependencies
 ***
