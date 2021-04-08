@@ -5,8 +5,8 @@
 ## PDG
 
 The Program Dependency Graph (PDG) is a graphical representation of salient portion of the LLVM IR of a program; it is composed of PDG nodes and PDG edges. We use a TYPE_SUBTYPE naming convention for PDG nodes and PDG edges. We define two properties that we will use below:
-* areAllDisjoint(...) : The specified sets are disjoint
-* isUniverse(...) = \<UNIV\> : The union of specified sets is the set \<UNIV\>
+* AllDisjoint(...) : The specified sets are disjoint
+* Universe(...) = \<UNIV\> : The union of specified sets is the set \<UNIV\>
 
 ## Nodes
 ### Node Types Summary
@@ -30,10 +30,10 @@ ANNOTATION_OTHER,
 
 FUNCTIONENTRY,
 
-FORMALIN,   
-FORMALOUT, 
-ACTUALIN,  
-ACTUALOUT
+PARAM_FORMALIN,   
+PARAM_FORMALOUT, 
+PARAM_ACTUALIN,  
+PARAM_ACTUALOUT
 ```
 ---
 ### Node Definitions
@@ -59,10 +59,7 @@ Description:  Represents all other LLVM instructions not specified above.
 
 #### Variables
 ***
-* Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.
-* Properties: 
-              
-             
+* Description: Variable nodes denote where memory is allocated. Each type of variable node is disjoint and the union of each type is tge universe of possible variable nodes.             
 ***
 **VAR_STATICGLOBAL**
 Description: Represents the allocation site for a _global_ variable.
@@ -77,10 +74,7 @@ Description: Represents the allocation site for a _static function_ variable.
 
 #### Annotations
 ***
-* Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes.
-* Properties: 
-              
-              
+* Description: Annotation nodes denote LLVM annotations. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
 ***
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
@@ -97,21 +91,18 @@ Description: Defines an entry point to a function where all incoming data and co
 
 ### Parameters
 ***
-* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters. These parameter types are disjoint and the union of their types is the universe of possible parameter types.
-* Properties: 
-              
-             
+* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
 ***
-**FORMALIN**
+**PARAM_FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
 
-**FORMALOUT**
+**PARAM_FORMALOUT**
 Description: Denotes a formal output parameter associated with a function definition.
 
-**ACTUALIN**
+**PARAM_ACTUALIN**
 Description: Denotes an actual parameter associated with a function call.
 
-**ACTUALOUT**
+**PARAM_ACTUALOUT**
 Description: Denotes an actual output parameter associated with a function call.
 
 ## Node Type Properties
