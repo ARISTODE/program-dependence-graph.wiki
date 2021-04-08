@@ -129,7 +129,7 @@ Description: Defines an entry point to a function.
 
 ### Parameters
 ***
-* Description: Parameter nodes denote Formal input/output parameters or actual input/output parameters and have the type \<PARAM\>_. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
+* Description: Parameter nodes denote formal input/output parameters or actual input/output parameters and have the type \<PARAM\>_. These parameter types are disjoint and the union of their types is the universe of possible parameter types.           
 ***
 **PARAM_FORMALIN**
 Description: Denotes a formal input parameter associated with a function definition.
