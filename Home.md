@@ -210,7 +210,7 @@ We summaizee the PDG edge types below.
 ## Edge Definitions
 ### Control Dependency Edges
 ***
-* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Additionally, every instruction in the function body that is not guarded is directly reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
+* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Additionally, every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
 * **Line**: Black solid line with label {CONTROLDEP_[TYPE]}.
 ***
 **CONTROLDEP_CALLINV**
@@ -236,7 +236,7 @@ Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the correspo
       * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
 
 **CONTROLDEP_ENTRY**
-Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node inside each basic block not guarded by a control construct inside the function body.
+Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node inside each basic block that will be unconditionally executed inside the function body.
 
 * Example:
    * Source 
