@@ -60,7 +60,7 @@ Description:  Represents an LLVM _ret_ instruction.
    * IR Line: 138:  ret i32 %35, !dbg !93
 
 **INST_BR**
-Description:  Represents an LLVM _br_ instruction.
+Description:  Represents an LLVM _br_ instruction that contains a condition.
 
 * Example: 
    * Source Line: 25: 	for (i=0; i<sz; i++)
@@ -192,7 +192,6 @@ We summaizee the PDG edge types below.
 
 	DATADEP_DEFUSE,
 	DATADEP_RAW,
-	DATADEP_READ,
 	DATADEP_RET,
 	DATADEP_ALIAS,
 
@@ -290,8 +289,6 @@ Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write depen
       * Source Line: 25:  for (i=0; i<sz; i++)
       * IR Line: 95: %5 = load i32, i32* %4, align 4, !dbg !69
 
-**DATADEP_READ**
-Description: DATA_READ connects two nodes where the source Inst_[Type] node and destination Inst_[Type] node both read the same memory.
 
 **DATADEP_RET**
 Description: DATA_RET edge connects the return value from an Inst_RET node to the corresponding INST_FUNCALL node in the caller function. It indicates the data flow from the return instruction to the call instruction
