@@ -420,7 +420,7 @@ Listed below are useful properties of PDG edge types and subtypes.
 
 ***  
    * Every instruction node inside a function body is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
-   * Every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node is connected to the FUNC_ENTRY node via CONTROLDEP_* edges.  
+   * Every first instruction of each basic block inside the function body that is unconditionally reachable from the FUNC_ENTRY node is directly connected to the FUNC_ENTRY node via CONTROLDEP_* edges.  
    * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
    * Universe(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) = DATADEP
    * Universe(ANNO_FUNC, ANNO_VAR, ANNO_OTHER) = ANNO
