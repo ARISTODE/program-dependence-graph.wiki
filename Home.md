@@ -97,27 +97,6 @@ Description: Represents the allocation site for a _static function_ variable.
 **VAR_OTHER**
 Description: Represents a variable allocation site not captured by VAR_STATICGLOBAL, VAR_STATICMODULE, or VAR_STATICFUNCTION.
 
-#### Annotations
-***
-* Description: Annotation nodes denote LLVM annotations and have the type \<ANNOTATION\>_. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
-***
-**ANNOTATION_VAR**
-Description: Represents the annotation of a variable.
-
-* Example: 
-   * Source Line: 32: 	char __attribute__((annotate("sensitive")))username[20];
-   * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
-
-
-**ANNOTATION_GLOBAL**
-Description: Contains the annotations for one or more functions and global variables.
-
-* Example: 
-   * Source Line: 23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-   * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
-
-**ANNOTATION_OTHER**
-Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
 ### Function Entry
 **FUNCTIONENTRY**
@@ -157,6 +136,28 @@ Description: Denotes an actual parameter received by the caller after the corres
 * Example: 
    * Source Line: 26: 	greeter(username, &age);
    * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+
+#### Annotations
+***
+* Description: Annotation nodes denote LLVM annotations and have the type \<ANNOTATION\>_. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
+***
+**ANNOTATION_VAR**
+Description: Represents the annotation of a variable.
+
+* Example: 
+   * Source Line: 32: 	char __attribute__((annotate("sensitive")))username[20];
+   * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+
+
+**ANNOTATION_GLOBAL**
+Description: Contains the annotations for one or more functions and global variables.
+
+* Example: 
+   * Source Line: 23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+   * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
+
+**ANNOTATION_OTHER**
+Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
 
 ## Node Type Properties
 
