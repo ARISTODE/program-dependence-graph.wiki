@@ -196,16 +196,16 @@ We summaizee the PDG edge types below.
 	DATADEP_RET,
 	DATADEP_ALIAS,
 
-	ANNO_FUNC,
-	ANNO_VAR,
-        ANNO_OTHER,
-
         VARDEP_STATIC, // Propose changing GLOBAL_DEP to VARDEP_STATIC
         VARDEP_OTHER,  
 
 	PARAMETER_IN,
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
+
+	ANNO_FUNC,
+	ANNO_VAR,
+        ANNO_OTHER,
 ```
 
 ## Edge Definitions
@@ -313,37 +313,6 @@ Description: DATA_ALIAS edge connects two nodes that have may_alias relations. N
       * Source Line: 12:  printf("%s\n", p);
       * IR Line: 35: %7 = load i8*, i8** %5, align 8, !dbg !32
 
-### Annotations
-***
-* Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
-* **Line**:  green dash line with label ANNO_[TYPE]}.
-***
-
-**ANNO_GLOBAL**
-Description: Connects ANNOTATION_GLOBAL nodes to FUNCTIONENTRY nodes or VAR_STATIC* nodes.
-
-* Example:
-   * Source 
-      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-      * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
-   * Destination
-      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-      * IR Line: 88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {
-
-**ANNO_VAR**
-Description: Connects ANNOTATION to VAR nodes.
-
-* Example:
-   * Source 
-      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
-      * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
-   * Destination
-      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
-      * IR Line: 145:   %3 = alloca [20 x i8], align 16
-
-**ANNO_OTHER**
-Description: Connects a PDG node to an annotation type not captured by the above.
-
 ### Variable Dependencies
 ***
 * Description: Variable dependency edges connect variable nodes to their first use. They have type: \<VARDEP\>_. Each type of VARDEPedge is disjoint and the union of each type is the universe of possible VARDEP edges. 
@@ -416,6 +385,36 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
       * Source Line: 9: 	void greeter (char *str, int* s) {
       * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
 
+### Annotations
+***
+* Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
+* **Line**:  green dash line with label ANNO_[TYPE]}.
+***
+
+**ANNO_GLOBAL**
+Description: Connects ANNOTATION_GLOBAL nodes to FUNCTIONENTRY nodes or VAR_STATIC* nodes.
+
+* Example:
+   * Source 
+      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+      * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
+   * Destination
+      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
+      * IR Line: 88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {
+
+**ANNO_VAR**
+Description: Connects ANNOTATION to VAR nodes.
+
+* Example:
+   * Source 
+      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
+      * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+   * Destination
+      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
+      * IR Line: 145:   %3 = alloca [20 x i8], align 16
+
+**ANNO_OTHER**
+Description: Connects a PDG node to an annotation type not captured by the above.
 ## Edge Type Properties
 
 Listed below are the AllDisjoint and Universe properties of PDG edge types and subtypes.
