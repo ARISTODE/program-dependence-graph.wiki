@@ -205,7 +205,7 @@ We summaizee the PDG edge types below.
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
 
-	ANNO_FUNC,
+	ANNO_GLOBAL,
 	ANNO_VAR,
         ANNO_OTHER,
 ```
@@ -389,28 +389,30 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
 ***
 
 **ANNO_GLOBAL**
-Description: Connects ANNOTATION_GLOBAL nodes to FUNCTIONENTRY nodes or VAR_STATIC* nodes.
+Description: Connects FUNCTIONENTRY nodes or VAR_STATIC* nodes to  ANNOTATION_GLOBAL nodes.
 
 * Example:
    * Source 
+      * Source Line: `23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
+      * IR Line: `88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {`
+   * Destination
       * Source Line: `23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
       * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
       * IR Line: `21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"`
-   * Destination
-      * Source Line: `23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
-      * IR Line: `88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {`
+      
 
 **ANNO_VAR**
-Description: Connects ANNOTATION to VAR nodes.
+Description: Connects INST nodes or VAR_OTHER nodes to ANNOTATION_VAR nodes.
 
 * Example:
    * Source 
       * Source Line: `32: char __attribute__((annotate("sensitive")))username[20];`
-      * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
-      * IR Line: `153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104`
+      * IR Line: `145:   %3 = alloca [20 x i8], align 16`
    * Destination
       * Source Line: `32: char __attribute__((annotate("sensitive")))username[20];`
-      * IR Line: `145:   %3 = alloca [20 x i8], align 16`
+      * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
+      * IR Line: `153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104`
+
 
 **ANNO_OTHER**
 Description: Connects a PDG node to an annotation type not captured by the above.
