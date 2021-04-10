@@ -416,11 +416,11 @@ Description: Connects ANNOTATION to VAR nodes.
 Description: Connects a PDG node to an annotation type not captured by the above.
 ## Edge Type Properties
 
-Listed below are the AllDisjoint and Universe properties of PDG edge types and subtypes.
+Listed below are useful properties of PDG edge types and subtypes.
 
 ***  
-   * Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
-   * Every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  
+   * Every instruction node inside a function body is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
+   * Every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node is connected to the FUNC_ENTRY node via CONTROLDEP_* edges.  
    * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
    * Universe(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) = DATADEP
    * Universe(ANNO_FUNC, ANNO_VAR, ANNO_OTHER) = ANNO
