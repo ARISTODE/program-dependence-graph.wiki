@@ -64,7 +64,7 @@ Description:  Represents an LLVM _br_ instruction that contains a condition.
 
 * Example: 
    * Source Line: 25: 	for (i=0; i<sz; i++)
-   * IR Line: 100:  br label %8, !dbg !74
+   * IR Line: 97:    br i1 %11, label %12, label %34
 
 **INST_OTHER**
 Description:  Represents all other LLVM instructions not specified above. Future versions of this specification may call out instructions for switch and indirect branches as seperate subtypes.
