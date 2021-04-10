@@ -56,7 +56,7 @@ Description: Represents an LLVM _call_ instruction.
 Description:  Represents an LLVM _ret_ instruction.
 
 * Example: 
-   * Source Line: `27:     return sz;`
+   * Source Line: 27:     `return sz;`
    * IR Line: `138:  ret i32 %35, !dbg !93`
 
 **INST_BR**
