@@ -205,7 +205,7 @@ We summaizee the PDG edge types below.
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
 
-	ANNO_GLOBAL, // PL propose splitting global annotation into variables and functions so we would have ANNOTATION_GLOBAL_FUNC and ANNOTATION_GLOBAL_VAR
+	ANNO_GLOBAL, // PL propose splitting global annotation edges into variables and functions so we would have ANNO_GLOBAL_FUNC and ANNO_GLOBAL_VAR
 	ANNO_VAR,
         ANNO_OTHER,
 ```
