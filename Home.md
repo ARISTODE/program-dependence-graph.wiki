@@ -49,22 +49,22 @@ Description: The PDG nodes representing LLVM instructions have the type \<INST\>
 Description: Represents an LLVM _call_ instruction.
 
 * Example: 
-   * Source Line: 36: greeter(username, &age);
-   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Source Line: `36: greeter(username, &age);`
+   * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
 
 **INST_RET**
 Description:  Represents an LLVM _ret_ instruction.
 
 * Example: 
-   * Source Line: 27:     return sz;
-   * IR Line: 138:  ret i32 %35, !dbg !93
+   * Source Line: `27:     return sz;`
+   * IR Line: `138:  ret i32 %35, !dbg !93`
 
 **INST_BR**
 Description:  Represents an LLVM _br_ instruction that contains a condition.
 
 * Example: 
-   * Source Line: 25: 	for (i=0; i<sz; i++)
-   * IR Line: 97:    br i1 %11, label %12, label %34
+   * Source Line: `25: 	for (i=0; i<sz; i++)`
+   * IR Line: `97:    br i1 %11, label %12, label %34`
 
 **INST_OTHER**
 Description:  Represents all other LLVM instructions not specified above. Future versions of this specification may call out instructions for switch and indirect branches as seperate subtypes.
@@ -77,22 +77,22 @@ Description:  Represents all other LLVM instructions not specified above. Future
 Description: Represents the allocation site for a _global_ variable.
 
 * Example: 
-   * Source Line: 6: 	char *ciphertext;
-   * IR Line: 11:  @ciphertext = common dso_local global i8* null, align 8, !dbg !16
+   * Source Line: `6: 	char *ciphertext;`
+   * IR Line: `11:  @ciphertext = common dso_local global i8* null, align 8, !dbg !16`
 
 **VAR_STATICMODULE**
 Description: Represents the allocation site for a _static global_ variable.
 
 * Example: 
-   * Source Line: 7: 	static unsigned int i;
-   * IR Line: 10:  @i = internal global i32 0, align 4, !dbg !18
+   * Source Line: `7: 	static unsigned int i;`
+   * IR Line: `10:  @i = internal global i32 0, align 4, !dbg !18`
 
 **VAR_STATICFUNCTION**
 Description: Represents the allocation site for a _static function_ variable.
 
 * Example: 
-   * Source Line: 11: 	static int sample = 1;
-   * IR Line: 6:  @greeter.sample = internal global i32 1, align 4, !dbg !0
+   * Source Line: `11: 	static int sample = 1;`
+   * IR Line: `6:  @greeter.sample = internal global i32 1, align 4, !dbg !0`
 
 **VAR_OTHER**
 Description: Represents a variable allocation site not captured by VAR_STATICGLOBAL, VAR_STATICMODULE, or VAR_STATICFUNCTION.
@@ -103,8 +103,8 @@ Description: Represents a variable allocation site not captured by VAR_STATICGLO
 Description: Defines an entry point to a function.
 
 * Example: 
-   * Source Line: 17: 	void initkey (int sz) {
-   * IR Line: 49:  define dso_local void @initkey(i32 %0) #0 !dbg !38 {
+   * Source Line: `17: 	void initkey (int sz) {`
+   * IR Line: `49:  define dso_local void @initkey(i32 %0) #0 !dbg !38 {`
 
 ### Parameters
 ***
@@ -114,28 +114,28 @@ Description: Defines an entry point to a function.
 Description: Associated with every formal parameter in a function is a tree of PARAM_FORMALIN node(s).
 
 * Example: 
-   * Source Line: 9: 	void greeter (char *str, int* s) {
-   * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Source Line: `9: 	void greeter (char *str, int* s) {`
+   * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
 
 **PARAM_FORMALOUT**
 Description: Associated with every formal parameter in a function that is modified in the function body is a tree of PARAM_FORMALOUT node(s).
 * Example: 
-   * Source Line: 9: 	` void greeter (char *str, int* s) {`
-   * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+   * Source Line: `9: 	 void greeter (char *str, int* s) {`
+   * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
 
 **PARAM_ACTUALIN**
 Description:  Associated with every actual parameter of a function call is a tree of PARAM_ACTUALIN node(s).
 
 * Example: 
-   * Source Line: 26: 	greeter(username, &age);
-   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Source Line: `26: 	greeter(username, &age);`
+   * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
 
 **PARAM_ACTUALOUT**
 Description: Associated with every actual parameter received by the caller after the corresponding argument has been modified during the function call is a tree of PARAM_ACTUALOUT node(s).
 
 * Example: 
-   * Source Line: 26: 	greeter(username, &age);
-   * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+   * Source Line: `26: 	greeter(username, &age);`
+   * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
 
 #### Annotations
 ***
@@ -145,18 +145,18 @@ Description: Associated with every actual parameter received by the caller after
 Description: Represents the annotation of a variable.
 
 * Example: 
-   * Source Line: 32: 	char __attribute__((annotate("sensitive")))username[20];
-   * IR Line: 12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"
-   * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+   * Source Line: `32: 	char __attribute__((annotate("sensitive")))username[20];`
+   * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
+   * IR Line: 153: ` call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104`
 
 
 **ANNOTATION_GLOBAL**
 Description: Contains the annotations for one or more functions and global variables.
 
 * Example: 
-   * Source Line: 23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-   * IR Line: 12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"
-   * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
+   * Source Line: `23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
+   * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
+   * IR Line:` 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"`
 
 **ANNOTATION_OTHER**
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
@@ -221,33 +221,33 @@ Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNC
 
 * Example:
    * Source 
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line:` 9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
    * Destination
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+      * Source Line: `26: 	greeter(username, &age);`
+      * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
 
 **CONTROLDEP_CALLRET**
 Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the corresponding INST_FUNCALL of the caller. It indicates the control flow transition from the callee back to the caller. If there are multiple INST_RET instructions, they will map to the same INST_FUNCALL node.
 
 * Example:
    * Source 
-      * Source Line: 27:  return sz;
-      * IR Line: 138:    ret i32 %35, !dbg !93
+      * Source Line: `27:  return sz;`
+      * IR Line: `138:    ret i32 %35, !dbg !93`
    * Destination
-      * Source Line: 41: int sz = encrypt(text, strlen(text));
-      * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
+      * Source Line: `41: int sz = encrypt(text, strlen(text));`
+      * IR Line: `172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126`
 
 **CONTROLDEP_ENTRY**
 Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node inside each basic block that will be unconditionally executed inside the function body.
 
 * Example:
    * Source 
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line: `9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
    * Destination
-      * Source Line: 10:  char* p = str;
-      * IR Line: 25:    %3 = alloca i8*, align 8
+      * Source Line: `10:  char* p = str;`
+      * IR Line: `25:    %3 = alloca i8*, align 8`
 
 **CONTROLDEP_BR**
 Description: Connects an INST_BR node to the control-dependent basic block(s)'s first INST_[TYPE] node.
@@ -255,11 +255,11 @@ Description: Connects an INST_BR node to the control-dependent basic block(s)'s 
 * Example:
    In the example label %12 corresponds to line 108
    * Source 
-      * Source Line: 25: for (i=0; i<sz; i++)
-      * IR Line: 106:  br i1 %11, label %12, label %34, !dbg !79
+      * Source Line: `25: for (i=0; i<sz; i++)`
+      * IR Line: `106:  br i1 %11, label %12, label %34, !dbg !79`
    * Destination
-      * Source Line: 26:  ciphertext[i]=plaintext[i] ^ key[i];
-      * IR Line: 109:   %13 = load i8*, i8** %3, align 8, !dbg !80
+      * Source Line: `26:  ciphertext[i]=plaintext[i] ^ key[i];`
+      * IR Line: `109:   %13 = load i8*, i8** %3, align 8, !dbg !80`
 
 **CONTROLDEP_OTHER**
 Description: Captures control dependencies not captured by the above.
@@ -275,22 +275,22 @@ Description: DATADEP_DEFUSE edge connects a def node (Either an INST_[Type] or V
 
 * Example:
    * Source 
-      * Source Line: 40: initkey(strlen(text));
-      * IR Line: 164:  %15 = call i64 @strlen(i8* %14) #7, !dbg !119
+      * Source Line: `40: initkey(strlen(text));`
+      * IR Line: `164:  %15 = call i64 @strlen(i8* %14) #7, !dbg !119`
    * Destination
-      * Source Line: 40: initkey(strlen(text));
-      * IR Line: 165:   %16 = trunc i64 %15 to i32, !dbg !119
+      * Source Line: `40: initkey(strlen(text));`
+      * IR Line: `165:   %16 = trunc i64 %15 to i32, !dbg !119`
 
 **DATADEP_RAW**
 Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write dependence. This is flow-sensitive. We use memory dependency LLVM pass to compute this information.
 
 * Example:
    * Source 
-      * Source Line: 25: for (i=0; i<sz; i++)
-      * IR Line: 93: store i32 %1, i32* %4, align 4
+      * Source Line: `25: for (i=0; i<sz; i++)`
+      * IR Line: `93: store i32 %1, i32* %4, align 4`
    * Destination
-      * Source Line: 25:  for (i=0; i<sz; i++)
-      * IR Line: 95: %5 = load i32, i32* %4, align 4, !dbg !69
+      * Source Line: `25:  for (i=0; i<sz; i++)`
+      * IR Line: `95: %5 = load i32, i32* %4, align 4, !dbg !69`
 
 
 **DATADEP_RET**
@@ -298,22 +298,22 @@ Description: DATA_RET edge connects the return value from an Inst_RET node to th
 
 * Example:
    * Source 
-      * Source Line: 27:  return sz;
-      * IR Line: 138:    ret i32 %35, !dbg !93
+      * Source Line: `27:  return sz;`
+      * IR Line: `138:    ret i32 %35, !dbg !93`
    * Destination
-      * Source Line: 41: int sz = encrypt(text, strlen(text));
-      * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
+      * Source Line: `41: int sz = encrypt(text, strlen(text));`
+      * IR Line: `172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126`
 
 **DATADEP_ALIAS**
 Description: DATA_ALIAS edge connects two nodes that have may-alias relations, meaning the source and destination node might (not must) refer to the same memory location. Note that if two nodes n1 and n2 have may-alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
 
 * Example:
    * Source 
-      * Source Line: 10: char* p = str;
-      * IR Line: 34: store i8* %6, i8** %5, align 8, !dbg !30
+      * Source Line: `10: char* p = str;`
+      * IR Line: `34: store i8* %6, i8** %5, align 8, !dbg !30`
    * Destination
-      * Source Line: 12:  printf("%s\n", p);
-      * IR Line: 35: %7 = load i8*, i8** %5, align 8, !dbg !32
+      * Source Line: `12:  printf("%s\n", p);`
+      * IR Line: `35: %7 = load i8*, i8** %5, align 8, !dbg !32`
 
 ### Variable Dependencies
 ***
@@ -325,11 +325,11 @@ Description: Connects static variable (VAR_STATIC*) nodes to their use by an ins
 
 * Example:
    * Source 
-      * Source Line: 5: char __attribute__((annotate("sensitive"))) *key ;
-      * IR Line: 9:  @key = common dso_local global i8* null, align 8, !dbg !14
+      * Source Line: `5: char __attribute__((annotate("sensitive"))) *key ;`
+      * IR Line: `9:  @key = common dso_local global i8* null, align 8, !dbg !14`
    * Destination
-      * Source Line: 18: key = (char *) (malloc (sz));
-      * IR Line: 56:  store i8* %5, i8** @key, align 8, !dbg !45
+      * Source Line: `18: key = (char *) (malloc (sz));`
+      * IR Line: `56:  store i8* %5, i8** @key, align 8, !dbg !45`
 
 **VARDEP_OTHER**
 Description: Connects other variable nodes to their use by an instruction node.
@@ -350,11 +350,11 @@ Description: PARAMETER_IN edge represents interprocedural data flow from caller 
 
 * Example:
    * Source 
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+      * Source Line: `26: 	greeter(username, &age);`
+      * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
    * Destination
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line: `9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
 
 **PARAMETER_OUT**
 Description: edge represents data flow from callee to caller. It connects
@@ -368,11 +368,11 @@ Description: edge represents data flow from callee to caller. It connects
 
 * Example:
    * Source 
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line: `9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
    * Destination
-      * Source Line: 26: 	greeter(username, &age);
-      * IR Line: 159:  call void @greeter(i8* %10, i32* %2), !dbg !114
+      * Source Line: `26: 	greeter(username, &age);`
+      * IR Line: `159:  call void @greeter(i8* %10, i32* %2), !dbg !114`
 
 
 
@@ -381,11 +381,11 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
 
 * Example:
    * Source 
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line: `9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
    * Destination
-      * Source Line: 9: 	void greeter (char *str, int* s) {
-      * IR Line: 24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {
+      * Source Line: `9: 	void greeter (char *str, int* s) {`
+      * IR Line: `24:  define dso_local void @greeter(i8* %0, i32* %1) #0 !dbg !2 {`
 
 ### Annotations
 ***
@@ -398,24 +398,24 @@ Description: Connects ANNOTATION_GLOBAL nodes to FUNCTIONENTRY nodes or VAR_STAT
 
 * Example:
    * Source 
-      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-      * IR Line: 12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"
-      * IR Line: 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"
+      * Source Line: `23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
+      * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
+      * IR Line: `21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"`
    * Destination
-      * Source Line: 23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {
-      * IR Line: 88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {
+      * Source Line: `23: int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
+      * IR Line: `88:   define dso_local i32 @encrypt(i8* %0, i32 %1) #0 !dbg !62 {`
 
 **ANNO_VAR**
 Description: Connects ANNOTATION to VAR nodes.
 
 * Example:
    * Source 
-      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
-      * IR Line: 12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"
-      * IR Line: 153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104
+      * Source Line: `32: char __attribute__((annotate("sensitive")))username[20];`
+      * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
+      * IR Line: `153:  call void @llvm.var.annotation(i8* %6, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 33), !dbg !104`
    * Destination
-      * Source Line: 32: char __attribute__((annotate("sensitive")))username[20];
-      * IR Line: 145:   %3 = alloca [20 x i8], align 16
+      * Source Line: `32: char __attribute__((annotate("sensitive")))username[20];`
+      * IR Line: `145:   %3 = alloca [20 x i8], align 16`
 
 **ANNO_OTHER**
 Description: Connects a PDG node to an annotation type not captured by the above.
