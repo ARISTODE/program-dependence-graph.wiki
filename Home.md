@@ -33,7 +33,7 @@ PARAM_ACTUALIN,
 PARAM_ACTUALOUT
 
 ANNOTATION_VAR,   
-ANNOTATION_GLOBAL,
+ANNOTATION_GLOBAL, // PL propose splitting global annotation into variables and functions so we would have ANNOTATION_GLOBAL_FUNC and ANNOTATION_GLOBAL_VAR
 ANNOTATION_OTHER, 
 ```
 ---
