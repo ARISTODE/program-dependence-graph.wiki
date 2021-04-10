@@ -214,7 +214,6 @@ We summaizee the PDG edge types below.
 ### Control Dependency Edges
 ***
 * Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Additionally, every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
-* **Line**: Black solid line with label {CONTROLDEP_[TYPE]}.
 ***
 **CONTROLDEP_CALLINV**
 Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNCTIONENTRY node of callee. It indicates the control flow transition from the caller to callee.
@@ -268,7 +267,6 @@ Description: Captures control dependencies not captured by the above.
 ### Data Dependency Edges
 ***
 * Description: Data dependency edges are used to indicate that the source node refers to data used by the destination node and have type: \<DATADEP\>_. Each type of DATADEP edge is disjoint and the union of each type is the universe of possible DATADEP edges. 
-* **Line**: Black dotted line with label {DATADEP_[TYPE]}.
 ***
 **DATADEP_DEFUSE**
 Description: DATADEP_DEFUSE edge connects a def node (Either an INST_[Type] or VAR_[Type]) and use node (INST_[Type]). It is directly computed from the LLVM def-use chain.
@@ -318,7 +316,6 @@ Description: DATA_ALIAS edge connects two nodes that have may-alias relations, m
 ### Variable Dependencies
 ***
 * Description: Variable dependency edges connect variable nodes to their first use. They have type: \<VARDEP\>_. Each type of VARDEPedge is disjoint and the union of each type is the universe of possible VARDEP edges. 
-* **Line**: Unknown.
 ***
 **VARDEP_STATIC**
 Description: Connects static variable (VAR_STATIC*) nodes to their use by an instruction node.
@@ -338,7 +335,6 @@ Description: Connects other variable nodes to their use by an instruction node.
 ### Parameter Tree Edges
 ***
 * Description: Parameter tree edges show data flow from the caller to callee and vice versa denoted with type: \<PARAMETER\>_. Each type of PARAMETER edge is disjoint and the union of each type is the universe of possible PARAMETER edges. 
-* **Line**: Blue dash line with label {PARAMETER_[TYPE]}.
 ***
 
 **PARAMETER_IN**
@@ -390,7 +386,6 @@ Description: PARAMETER_FIELD edge connects a parent parameter tree node to a chi
 ### Annotations
 ***
 * Description: Annotation Nodes are connected to other nodes with \<ANNO\>_ edge type. Each type of ANNO edge is disjoint and the union of each type is the universe of possible ANNO edges.
-* **Line**:  green dash line with label ANNO_[TYPE]}.
 ***
 
 **ANNO_GLOBAL**
