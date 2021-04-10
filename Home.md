@@ -91,8 +91,8 @@ Description: Represents the allocation site for a _static global_ variable.
 Description: Represents the allocation site for a _static function_ variable.
 
 * Example: 
-   * Source Line: 11: 	static int sample_static = 1;
-   * IR Line: 6:  @greeter.sample_static = internal global i32 1, align 4, !dbg !0
+   * Source Line: 11: 	static int sample = 1;
+   * IR Line: 6:  @greeter.sample = internal global i32 1, align 4, !dbg !0
 
 **VAR_OTHER**
 Description: Represents a variable allocation site not captured by VAR_STATICGLOBAL, VAR_STATICMODULE, or VAR_STATICFUNCTION.
