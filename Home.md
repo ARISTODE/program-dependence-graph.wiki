@@ -213,7 +213,7 @@ We summaizee the PDG edge types below.
 ## Edge Definitions
 ### Control Dependency Edges
 ***
-* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges. Additionally, every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
+* Description: Control dependency edges are used to indicate that the execution of the destination node depends on the execution of the source node and have type: \<CONTROLDEP\>_. Each type of CONTROLDEP edge is disjoint and the union of each type is the universe of possible CONTROLDEP edges. 
 ***
 **CONTROLDEP_CALLINV**
 Description: CONTROLDEP_CALLINV edge connects an INST_FUNCALL node with the FUNCTIONENTRY node of callee. It indicates the control flow transition from the caller to callee.
@@ -419,6 +419,8 @@ Description: Connects a PDG node to an annotation type not captured by the above
 Listed below are the AllDisjoint and Universe properties of PDG edge types and subtypes.
 
 ***  
+   * Every instruction node is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
+   * Every instruction in the function body that is unconditionally reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.  
    * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
    * Universe(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) = DATADEP
    * Universe(ANNO_FUNC, ANNO_VAR, ANNO_OTHER) = ANNO
