@@ -321,7 +321,7 @@ Description: DATA_ALIAS edge connects two nodes that have may-alias relations, m
 * **Line**: Unknown.
 ***
 **VARDEP_STATIC**
-Description: Connects static variable nodes to their use by an instruction node.
+Description: Connects static variable (VAR_STATIC*) nodes to their use by an instruction node.
 
 * Example:
    * Source 
