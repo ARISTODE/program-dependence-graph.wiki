@@ -25,16 +25,16 @@ VAR_STATICMODULE,   // LLVM denotes module variables as a global with "internal"
 VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "internal" linkage
 VAR_OTHER           // In the future we may also call out VART_STACK and VAR_HEAP
 
-ANNOTATION_VAR,   
-ANNOTATION_GLOBAL,
-ANNOTATION_OTHER, 
-
 FUNCTIONENTRY,
 
 PARAM_FORMALIN,   
 PARAM_FORMALOUT, 
 PARAM_ACTUALIN,  
 PARAM_ACTUALOUT
+
+ANNOTATION_VAR,   
+ANNOTATION_GLOBAL,
+ANNOTATION_OTHER, 
 ```
 ---
 ### Node Definitions
