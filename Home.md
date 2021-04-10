@@ -305,7 +305,7 @@ Description: DATA_RET edge connects the return value from an Inst_RET node to th
       * IR Line: 172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126
 
 **DATADEP_ALIAS**
-Description: DATA_ALIAS edge connects two nodes that have may_alias relations. Note that if two nodes n1 and n2 have may_alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
+Description: DATA_ALIAS edge connects two nodes that have may-alias relations, meaning the source and destination node might (not must) refer to the same memory location. Note that if two nodes n1 and n2 have may-alias relation, then there are two DATA_ALIAS edges exist between them, one from n1 to n2 and one from n2 to n1. This is because the alias relation is bidirectional.
 
 * Example:
    * Source 
