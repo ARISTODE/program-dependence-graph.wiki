@@ -285,10 +285,10 @@ Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write depen
 
 * Example:
    * Source 
-      * Source Line: `25: for (i=0; i<sz; i++)`
+      * Source Line: `24: ciphertext = (char *) (malloc (sz));`
       * IR Line: `93: store i32 %1, i32* %4, align 4`
    * Destination
-      * Source Line: `25:  for (i=0; i<sz; i++)`
+      * Source Line: `24: ciphertext = (char *) (malloc (sz));`
       * IR Line: `95: %5 = load i32, i32* %4, align 4, !dbg !69`
 
 
