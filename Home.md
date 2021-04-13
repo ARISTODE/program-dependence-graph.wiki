@@ -442,6 +442,7 @@ Listed below are useful properties of PDG edge types and subtypes.
 * Handles subset of the C language (excludes C++ etc.)
 * Does not support goto statements
 * Does not support function pointers
+* Does not support variatic functions
 
 
 ## Change History
