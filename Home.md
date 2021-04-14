@@ -239,7 +239,7 @@ Description: CONTROLDEP_CALLRET edge connects an INST_RET node with the correspo
       * IR Line: `172:  %21 = call i32 @encrypt(i8* %17, i32 %20), !dbg !126`
 
 **CONTROLDEP_ENTRY**
-Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node inside each basic block that will be unconditionally executed inside the function body.
+Description: Connects the FUNCTIONENTRY node with every INST_[TYPE] node that would be unconditionally executed inside a function body.
 
 * Example:
    * Source 
@@ -250,7 +250,7 @@ Description: Connects the FUNCTIONENTRY node with the first INST_[TYPE] node ins
       * IR Line: `25:    %3 = alloca i8*, align 8`
 
 **CONTROLDEP_BR**
-Description: Connects an INST_BR node to the control-dependent basic block(s)'s first INST_[TYPE] node.
+Description: Connects an INST_BR node to every INST_[TYPE] node of the control-dependent basic block(s)'s.
 
 * Example:
    In the example label %12 corresponds to line 108
