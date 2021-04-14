@@ -281,7 +281,7 @@ Description: DATADEP_DEFUSE edge connects a def node (Either an INST_[Type] or V
       * IR Line: `165:   %16 = trunc i64 %15 to i32, !dbg !119`
 
 **DATADEP_RAW**
-Description: DATA_RAW connects two Inst_[Type] nodes with read-after-write dependence. This is flow-sensitive. We use memory dependency LLVM pass to compute this information.
+Description: DATA_RAW connects two INST_[Type] nodes with read-after-write dependence. This is flow-sensitive. We use memory dependency LLVM pass to compute this information.
 
 * Example:
    * Source 
