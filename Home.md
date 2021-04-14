@@ -309,7 +309,7 @@ Description: DATA_ALIAS edge connects two nodes that have may-alias relations, m
 * Example:
    * Source 
       * Source Line: `10: char* p = str;`
-      * IR Line: `34: store i8* %6, i8** %5, align 8, !dbg !30`
+      * IR Line: `33:  %6 = load i8*, i8** %3, align 8, !dbg !31`
    * Destination
       * Source Line: `12:  printf("%s\n", p);`
       * IR Line: `35: %7 = load i8*, i8** %5, align 8, !dbg !32`
