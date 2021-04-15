@@ -139,7 +139,7 @@ Description: Associated with every actual parameter received by the caller after
 
 #### Annotations
 ***
-* Description: Annotation nodes denote LLVM annotations and have the type \<ANNOTATION\>_. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
+* Description: Annotation nodes denote LLVM annotations and have the type \<ANNOTATION\>_. The label associated with an annotation can have multiple values. Each annotation type is disjoint and the union of annotation types gives the universe of possible annotation nodes. 
 ***
 **ANNOTATION_VAR**
 Description: Represents the annotation of a variable.
@@ -405,7 +405,7 @@ Listed below are useful properties of PDG edge types and subtypes.
 
 ***  
    * Every instruction node inside a function body is reachable from the FUNC_ENTRY node through CONTROLDEP_* edges.
-   * Every first instruction of each basic block inside the function body that is unconditionally reachable from the FUNC_ENTRY node is directly connected to the FUNC_ENTRY node via CONTROLDEP_* edges.  
+   * From the FUNC_ENTRY node for the main function, every other function is reachable unless the function dead code (never called).
    * Universe(CONTROLDEP_CALLINV, CONTROLDEP_CALLRET, CONTROLDEP_ENTRY, CONTROLDEP_BR, CONTROLDEP_OTHER) = CONTROLDEP
    * Universe(DATADEP_DEFUSE, DATADEP_RAW, DATADEP_READ, DATADEP_RET, DATADEP_ALIAS) = DATADEP
    * Universe(ANNO_FUNC, ANNO_VAR, ANNO_OTHER) = ANNO
