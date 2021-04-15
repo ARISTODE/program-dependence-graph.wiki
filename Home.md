@@ -315,25 +315,6 @@ Description: DATA_ALIAS edge connects two nodes that have may-alias relations, m
       * Source Line: `12:  printf("%s\n", p);`
       * IR Line: `35: %7 = load i8*, i8** %5, align 8, !dbg !32`
 
-### Variable Dependencies
-***
-* Description: Variable dependency edges connect variable nodes to their first use. They have type: \<VARDEP\>_. Each type of VARDEPedge is disjoint and the union of each type is the universe of possible VARDEP edges. 
-***
-**VARDEP_STATIC**
-Description: Connects static variable (VAR_STATIC*) nodes to their use by an instruction node.
-
-* Example:
-   * Source 
-      * Source Line: `5: char __attribute__((annotate("sensitive"))) *key ;`
-      * IR Line: `9:  @key = common dso_local global i8* null, align 8, !dbg !14`
-   * Destination
-      * Source Line: `18: key = (char *) (malloc (sz));`
-      * IR Line: `56:  store i8* %5, i8** @key, align 8, !dbg !45`
-
-**VARDEP_OTHER**
-Description: Connects other variable nodes to their use by an instruction node.
-
-
 ### Parameter Tree Edges
 ***
 * Description: Parameter tree edges show data flow from the caller to callee and vice versa denoted with type: \<PARAMETER\>_. Each type of PARAMETER edge is disjoint and the union of each type is the universe of possible PARAMETER edges. 
