@@ -428,7 +428,7 @@ Listed below are useful properties of PDG edge types and subtypes.
 
 | Version | Date      | Comments |
 |---------|-----------|-----------|
-| 1.0.2   | 4/14/2021 | Revised dcument based on discussion on 4/13/21. See requests for a complete list of changes. |
+| 1.0.2   | 4/14/2021 | Revised dcument based on discussion on 4/13/21. See [requests](https://github.com/ARISTODE/program-dependence-graph/wiki#requests) for a complete list of changes. |
 | 1.0.1   | 4/8/2021  | Added node and PDG definitions/properties and updated edge definitions/properties. Included example illustrating most nodes/edges. |
 | 1.0.0   | 3/26/2021 | Initial Version|
 
