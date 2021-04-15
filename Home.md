@@ -199,9 +199,6 @@ We summaizee the PDG edge types below.
 	DATADEP_RET,
 	DATADEP_ALIAS,
 
-        VARDEP_STATIC, // Propose changing GLOBAL_DEP to VARDEP_STATIC
-        VARDEP_OTHER,  
-
 	PARAMETER_IN,
 	PARAMETER_OUT,
 	PARAMETER_FIELD,
