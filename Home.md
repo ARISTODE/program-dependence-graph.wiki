@@ -442,7 +442,6 @@ Listed below are useful properties of PDG edge types and subtypes.
 | Update annotation node definition to include multiple labels                                      | 4/13/2021 | | Resolved |
 | Remove VAR_DEP edges                                                                              | 4/13/2021 | | Resolved |
 | Update def use to include static variables                                                        | 4/13/2021 | | Resolved |
-| Connect line 33 to line 35 in the alias example                                                   | 4/13/2021 | | Resolved |
 | Connect IR line 33 to line 35 in the alias example                                                | 4/13/2021 | | Resolved |
 | Update control edges destinations                                                                 | 4/13/2021 | | Resolved |
 | Update annotation global such that it can be broken into separate entities.                       | 4/13/2021 | | Resolved |
