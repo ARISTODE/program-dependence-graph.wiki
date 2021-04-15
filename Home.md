@@ -151,12 +151,13 @@ Description: Represents the annotation of a variable.
 
 
 **ANNOTATION_GLOBAL**
-Description: Contains the annotations for one or more functions and global variables.
+Description: Contains the annotations for exactly one function or global variable.
 
 * Example: 
    * Source Line: `23: 	int __attribute__((annotate("sensitive"))) encrypt (char *plaintext, int sz) {`
    * IR Line: `12: @.str.2 = private unnamed_addr constant [10 x i8] c"sensitive\00", section "llvm.metadata"`
    * IR Line:` 21:  @llvm.global.annotations = appending global [2 x { i8*, i8*, i8*, i32 }] [{ i8*, i8*, i8*, i32 } { i8* bitcast (i32 (i8*, i32)* @encrypt to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 24 }, { i8*, i8*, i8*, i32 } { i8* bitcast (i8** @key to i8*), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.3, i32 0, i32 0), i32 5 }], section "llvm.metadata"`
+   * Note: The node will refer to the first index of the llvm.global.annotations array in this example.
 
 **ANNOTATION_OTHER**
 Description: Represents an annotation not captured by ANNOTATION_VAR or ANNOTATION_GLOBAL.
