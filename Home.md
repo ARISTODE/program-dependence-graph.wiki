@@ -20,10 +20,10 @@ INST_RET,
 INST_BR,
 INST_OTHER,         // In the future, we may break out INST_INDBR and INST_SWITCH to capture the other types of branching instructions in LLVM
 
-VAR_STATICGLOBAL    // LLVM denotes global variables as a global with "common" linkage
-VAR_STATICMODULE,   // LLVM denotes module variables as a global with "internal" linkage
-VAR_STATICFUNCTION, // LLVM denotes function static variables as a global with "internal" linkage
-VAR_OTHER           // In the future we may also call out VART_STACK and VAR_HEAP
+VAR_STATICALLOCGLOBALSCOPE,    // C: global variable          LLVM: global with common linkage
+VAR_STATICALLOCMODULESCOPE,    // C: static global variable   LLVM: global with internal linkage 
+VAR_STATICALLOCFUNCTIONSCOPE,  // C: static function variable LLVM: global with internal linkage, variable name is prefixed by function name  
+VAR_OTHER           // In the future we may also call out VAR_STACK and VAR_HEAP
 
 FUNCTIONENTRY,
 
